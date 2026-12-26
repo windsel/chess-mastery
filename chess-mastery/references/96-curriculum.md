@@ -17,6 +17,9 @@ cites, and `97-progress.md` (where the student is). Then design that single less
 2. **2–3 worked examples** — from the book or the student's own games, move by move.
 3. **Practice — 6 to 8 positions, ALL THE SAME THEME**, graded easiest → harder, ideally **2–4
    moves deep** (find it → see the reply → finish it). Not one-move quizzes. Not mixed themes.
+   Sources: the card's **Lichess practice** link (official lesson), the student's own games,
+   `/api/puzzle/next?angle=<theme>`, or a vetted public study — see `SKILL.md` →
+   "How a lesson is built" and `95` §9.
 4. **Debrief** — what the student missed, one-sentence takeaway, log it in `97-progress.md`.
 
 Rejected format: a quiz of five unrelated "find the best move" positions from the

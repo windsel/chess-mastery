@@ -40,6 +40,8 @@ chess-mastery/
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/windsel/chess-mastery/main/chess-mastery/SKILL.md
+# or
+hermes skills install windsel/chess-mastery/chess-mastery
 ```
 
 **Or manually:**

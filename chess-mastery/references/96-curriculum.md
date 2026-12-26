@@ -477,10 +477,9 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 ## Phase 5 — Putting it together
 
 ### L33 — Conversion (playing when ahead)
-- **Source** `02` Capablanca ch. 4–5, `01` Rozman ch. 15 trade table. Use when the profile shows
+- **Source** `02` Capablanca ch. 4–5, `01` Rozman ch. 15 trade table. Use when the profile shows conversion of winning positions as a leak.
 - **Euwe** `11` G10 — open lines; G11 — Morphy: open the game even at a pawn's cost; G8 — a development edge converted to a pawn; G19 — active pieces.
 - **More** `14` LC #30–32; `16` SEC p.184–187; `17` WCS ch.2; `18` SC ch.4; `15` WCT ch.2 (simplify), test 39, ch.13.
-  conversion of winning positions as a leak.
 - **Idea** when +3: simplify (trade pieces, not pawns), stop counterplay, king safe, no new
   plans; check his only counterplay each move.
 - **Practice** 3 winning positions played out vs the computer — win all.
@@ -503,20 +502,24 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - **Practice** a full 15+10 game with the checklist written out for the first 15 moves.
 
 ### L36 — EXAM
-- **Source** five positions from the student's own games (one per Phase-1 motif: a fork, a
+- **Source** five positions from the student's own games (one per Phase-1 motif: a fork, a pin/skewer, a back-rank or deflection, a removal-of-defender, a quiet best move).
 - **Euwe** `11` Euwe's three error classes (aimless / material over development / tension–diagonal–king) — classify each of the five misses.
 - **More** `14` LC #2, #12, #24, #32; `16` SEC tests p.25, 49, 81, 142; `17` WCS tests p.232–240; `15` WCT Part 3 tests 93–137 (sit 93–107 first).
-  pin/skewer, a back-rank or deflection, a removal-of-defender, a quiet best move).
 - **Pass** ≥ 4/5 correct; review the misses with the lesson they belong to.
 
-## Map of profile findings to lessons
+## Map the profile findings to lessons
 
-- errors peak moves 10–29, blunder rate 9.2 % → L01 (CCA), L02 (fork), L09 (defences), L35 (checklist)
-- switches off after opponent's blunder (31 % vs 9 %) → L01, L03–L09 themes, L34
-- conversion 63 % of +3 → L33, L30 (trade table)
-- 15+10 cleaner than 10+0 (2.40 vs 3.40 blunders/game) → play practice games at 15+10 (L22, L23, L35)
-- weakest defences faced 1.e4 e6 / 1.d4 Nf6 / 1.d4 e6 → L24
-- main opening lines: Italian, Evans, Caro-Kann Advance Botvinnik-Carls (38 games) → L22, L23
+After the pipeline (`94`) fills `93-player-profile.md`, map each finding to the lesson that
+targets it — one line per finding, with the player's own numbers:
+
+- errors concentrated in the middlegame or a move band → L01 (CCA), L02 (fork), L09 (defences), L35 (checklist)
+- blunder rate spikes right after an opponent blunder → L01, L03–L09 themes, L34
+- conversion below target from winning positions → L33, L30 (trade table)
+- a time-control gap (cleaner play at the slower control) → play practice games at that control (L21, L22, L23, L35)
+- weakest defences faced → L24
+- the opening lines actually played → the matching opening lessons
+
+Record the mapping in `97-progress.md`; do not hard-code the numbers here.
 
 ## Lichess practice — official interactive lessons (lichess.org/practice)
 

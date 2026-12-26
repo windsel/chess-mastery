@@ -62,12 +62,31 @@ old theory is wrong. It:
    other books; a 900 player needs longer in phases 1–2). Record the final sequence in
    `references/97-progress.md` (copy the template).
 
-## Lesson chats
+## How a lesson is built (the full recipe)
 
-One chat = ONE lesson: open `97-progress.md` → first lesson not marked `done` → load its
-card in `96-curriculum.md` and the book reference it cites → teach:
-**concept (3–5 min) → 2–3 worked examples → 6–8 positions of that single theme, 2–4 moves
-deep, easiest first → debrief logged in `97-progress.md`.**
+1. **Pick the lesson** — read `97-progress.md`, take the first lesson not marked `done`;
+   load its card in `96-curriculum.md`, the book reference it cites, and the player profile
+   (`93-player-profile.md`) for level.
+2. **Teach the idea (3–5 min)** — the one idea from the book (quote the chapter), then 2–3
+   worked examples (from the book or the student's own games).
+3. **Choose the practice** — 6–8 positions, ONE theme, 2–4 moves deep, easiest first:
+   - **Official Lichess Practice** — the `**Lichess practice**` link on the lesson card
+     (lichess.org/practice). Official interactive lesson: safe, no vetting needed, just
+     match the level (skip the basic chapters for a strong player). First choice when the
+     card has one.
+   - **The student's own games** — mine positions where the motif appeared (`95` §5).
+   - **Lichess puzzle API** — `GET /api/puzzle/next?angle=<theme>&difficulty=easier`
+     (themes: `fork`, `pin`, `skewer`, `discoveredAttack`, `mateIn2`, …; dedupe by id).
+   - **Public studies** — `web_search("site:lichess.org/study <theme>")` →
+     `study_tools.py fetch <id>` → `python3 scripts/verify_study.py <id> --depth 14` →
+     read it for level, language and size (`95` §9). Never assign an unvetted study.
+   - **Build a gamebook study** — chosen positions → PGN → `study_tools.py create` +
+     `import <id> file.pgn --mode gamebook` (instant right/wrong feedback, no clock).
+4. **Debrief** — what was missed, one takeaway; log it in `97-progress.md` (status, date,
+   one line in the session log).
+5. **Homework** — the practice link or the study URL (credit the author) so the student can
+   redo it between chats.
+
 Never mix themes; never a one-move quiz with no concept; never a numbered "fix list".
 
 ## How to Run

@@ -99,6 +99,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   a fork on king + queen (15.Nf6+ → Nxd7), and a failed fork (a knight check that the king
   simply attacks and wins).
 - **Practice** 6–8 fork puzzles graded (Lichess theme `fork`), 2–4 moves deep.
+- **Lichess practice** The Fork — https://lichess.org/practice/fundamental-tactics/practicestnamthefork/Qj281y1p
 
 ### L03 — The pin
 - **Source** Rozman ch. 7 (p. 124).
@@ -107,6 +108,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - **Teach** a pinned piece is not defending; blocking can pin yourself; how to escape a pin.
 - **Practice** 6 positions: find the pin, then pile up; and 2 where the pin is fake.
 - **Mastered when** the student names the pinned piece and the piece that pins it before moving.
+- **Lichess practice** The Pin — https://lichess.org/practice/fundamental-tactics/practicestnamthepin/9ogFv8Ac
 
 ### L04 — The skewer
 - **Source** Rozman ch. 7.
@@ -115,6 +117,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - **Practice** 6 skewer puzzles; contrast with the pin ("pin attacks the front piece, skewer
   attacks the back").
 - **Mastered when** the student tells pin from skewer correctly in 5 random positions.
+- **Lichess practice** The Skewer — https://lichess.org/practice/fundamental-tactics/practicestnamtheskewer/tuoBxVE5
 
 ### L05 — Discovered attack & discovered check
 - **Source** Rozman ch. 7, ch. 14 (p. 261 — 1.d5+ Milner-Barry).
@@ -123,12 +126,14 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - **Practice** 6 positions: the move is not the one that captures — it is the one that moves
   out of the way.
 - **Mastered when** the student spots a discovered check where the moved piece also attacks.
+- **Lichess practice** Discovered Attacks — https://lichess.org/practice/fundamental-tactics/practicestnamdiscoveredattacks/MnsJEWnI · Double Check — https://lichess.org/practice/fundamental-tactics/practicestnamdoublecheck/RUQASaZm
 
 ### L06 — Removing the defender
 - **Source** Rozman ch. 14 (p. 258–259), ch. 5 (p. 92–93 Rxf5 sac).
 - **Idea** the mating/winning square has one guard — attack the guard, deflect it, take it.
 - **Practice** 6 positions; include one from the student's games if found.
 - **Mastered when** after a failed mate the student asks "who defends the square?".
+- **Lichess practice** Undermining — https://lichess.org/practice/advanced-tactics/practicestnamundermining/udx042D6 · Overloaded Pieces — https://lichess.org/practice/fundamental-tactics/practicestnamoverloadedpieces/o734CNqp
 
 ### L07 — Deflection & attraction
 - **Source** Rozman ch. 14 (p. 262–264).
@@ -136,12 +141,14 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   (attraction) — sacrifice builds the mate.
 - **Practice** 5–6 sacrifice puzzles; always "what is the queen's square after it goes?".
 - **Mastered when** the student sees that a sac works because the defender is overloaded.
+- **Lichess practice** Deflection — https://lichess.org/practice/advanced-tactics/practicestnamdeflection/kdKpaYLW · Attraction — https://lichess.org/practice/advanced-tactics/practicestnamattraction/jOZejFWk
 
 ### L08 — Zwischenzug
 - **Source** Rozman ch. 14 (p. 259–260).
 - **Idea** a forcing in-between move before the expected recapture (check or big threat).
 - **Practice** 5 positions where the obvious recapture is wrong.
 - **Mastered when** the student asks "is there a check/capture first?" before recapturing.
+- **Lichess practice** Zwischenzug — https://lichess.org/practice/fundamental-tactics/practicestnamzwischenzug/ITWY4GN2
 
 ### L09 — The four defences
 - **Source** Rozman ch. 7 (p. 119).
@@ -151,6 +158,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   piece that attacks back is only a trade.
 - **Practice** 6 positions: is the piece really lost? find the only defence.
 - **Mastered when** the student stops grabbing and checks the four defences in order.
+- **Lichess practice** Desperado — https://lichess.org/practice/advanced-tactics/practicestnamdesperado/0YcGiH4Y (advanced; optional)
 
 ### L10 — Mating patterns
 - **Source** Rozman ch. 5 (p. 83–98).
@@ -160,6 +168,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   queen go?" then pick the most forcing route.
 - **Practice** 6–8 mate-in-2/3 puzzles (theme `mateIn2`), plus 2 back-rank defences.
 - **Mastered when** the student spots back-rank mate and makes luft before it happens.
+- **Lichess practice** Checkmate Patterns I — https://lichess.org/practice/checkmates/practicestnamcheckmatepatternsi/fE4k21MW · II — https://lichess.org/practice/checkmates/practicestnamcheckmatepatternsii/8yadFPpU · III — https://lichess.org/practice/checkmates/practicestnamcheckmatepatternsiii/PDkQDt6u · IV — https://lichess.org/practice/checkmates/practicestnamcheckmatepatternsiv/96Lij7wH · Piece Checkmates II — https://lichess.org/practice/checkmates/practicestnampiececheckmatesii/Rg2cMBZ6
 
 ## Phase 2 — Endgame foundations
 
@@ -170,6 +179,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - **Practice** play them out vs the computer: 3 games each from random start (Lichess practice:
   lichess.org/practice → checkmates).
 - **Mastered when** the student mates the computer in all three without a hint.
+- **Lichess practice** Piece Checkmates I — https://lichess.org/practice/checkmates/practicestnampiececheckmatesi/BJy6fEDf · Knight & Bishop Mate — https://lichess.org/practice/checkmates/practicestnamknightandbishopmate/ByhlXnmM
 
 ### L12 — Draws
 - **Source** Rozman ch. 6 (p. 100–112).
@@ -177,6 +187,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   capture; check for perpetual before grabbing.
 - **Practice** 4 positions: draw by stalemate/perpetual, 2: win avoiding stalemate.
 - **Mastered when** the student never stalemates in the drills.
+- **Lichess practice** Underpromotion — https://lichess.org/practice/advanced-tactics/practicestnamunderpromotion/49fDW0wP (advanced; optional)
 
 ### L13 — K+P: the square rule
 - **Source** Rozman ch. 13 (p. 236–237).
@@ -184,6 +195,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   catches the pawn.
 - **Practice** 6 races, both colours.
 - **Mastered when** the student says the count before running.
+- **Lichess practice** Key Squares — https://lichess.org/practice/pawn-endgames/practicestnamkeysquares/xebrDvFe
 
 ### L14 — K+P: opposition
 - **Source** Rozman ch. 13; Capablanca ch. 2 (p. 14–16).
@@ -191,6 +203,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   the opposition; king in front of the pawn with one square between; rook-pawn corner draw.
 - **Practice** 6 K+P positions win/draw.
 - **Mastered when** the student wins K+P vs K with the king in front.
+- **Lichess practice** Opposition — https://lichess.org/practice/pawn-endgames/practicestnamopposition/A4ujYOer
 
 ### L15 — The free pawn; one pawn holds two
 - **Source** Capablanca ch. 2 (p. 12–13).
@@ -203,6 +216,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - **Idea** count king-arrival first, then pawn-arrival; the first queen takes the second;
   the outside passer drags the king; two weaknesses cannot both be covered.
 - **Practice** 5–6 counting positions.
+- **Lichess practice** 7th-Rank Rook Pawn (pawn endgames) — https://lichess.org/practice/pawn-endgames/practicestnam7thrankrookpawn/pt20yRkT
 
 ### L17 — Rook endings
 - **Source** Rozman ch. 13 (p. 245–247), Capablanca ch. 2, 5.
@@ -210,6 +224,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   push; Philidor (rook to the 6th, back-rank checks).
 - **Practice** 4 R+P v R positions (win + draw side).
 - **Mastered when** the student puts the rook behind the passed pawn unprompted.
+- **Lichess practice** 7th-Rank Rook Pawn & Passive Rook vs Rook — https://lichess.org/practice/rook-endgames/practicestnam7thrankrookpawn/MkDViieT · Basic Rook Endgames — https://lichess.org/practice/rook-endgames/practicestnambasicrookendgames/pqUSUw8Y · Intermediate Rook Endings — https://lichess.org/practice/rook-endgames/practicestnamintermediaterookendings/heQDnvq7 · Practical Rook Endings — https://lichess.org/practice/rook-endgames/practicestnampracticalrookendings/wS23j5Tm
 
 ### L18 — Bishop vs knight; bishop endings
 - **Source** Rozman ch. 13, Capablanca ch. 2 (p. 16–19).
@@ -217,6 +232,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
   pawn); same-coloured bishops: own pawns on the opposite colour, freeze his, wake the king;
   bishop better with pawns on both wings; knight in a locked block.
 - **Practice** 5 endings: which minor to keep?
+- **Lichess practice** Knight & Bishop Mate — https://lichess.org/practice/checkmates/practicestnamknightandbishopmate/ByhlXnmM
 
 ## Phase 3 — Opening principles
 
@@ -330,6 +346,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - **Idea** "what does his last move threaten?" before every move; take the initiative when
   attacked; a "safe" pawn-up position with a passive attitude loses.
 - **Practice** 4 positions: find the defensive resource (move/capture/protect/block/counter).
+- **Lichess practice** Counter Check — https://lichess.org/practice/advanced-tactics/practicestnamcountercheck/CgjKPvxQ
 
 ### L35 — The move-by-move checklist
 - **Source** Rozman ch. 15 (p. 319–325).
@@ -350,6 +367,14 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 - 15+10 cleaner than 10+0 (2.40 vs 3.40 blunders/game) → play practice games at 15+10 (L22, L23, L35)
 - weakest defences faced 1.e4 e6 / 1.d4 Nf6 / 1.d4 e6 → L24
 - main opening lines: Italian, Evans, Caro-Kann Advance Botvinnik-Carls (38 games) → L22, L23
+
+## Lichess practice — official interactive lessons (lichess.org/practice)
+
+Lichess's own 32 interactive lessons (checkmates, fundamental tactics, advanced tactics, pawn
+endgames, rook endgames) map one-to-one onto this curriculum — the **Lichess practice**
+lines in the cards above carry the deep links. They are official and safe: no vetting
+needed, just match them to the level (reduce/skip for stronger players). Use them as
+homework or as the practice phase of the lesson.
 
 ## Rules of engagement for a lesson chat
 

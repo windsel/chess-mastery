@@ -19,6 +19,18 @@ Rejected format: a quiz of five unrelated "find the best move" positions taken f
 student's blunders with no idea taught first — that is an exam, not a lesson. An exam
 belongs at the end of the course.
 
+## Sourcing the practice (same rules as 96 + SKILL.md)
+
+Order of preference for the 6–8 positions of the lesson's one theme:
+1. **official Lichess Practice** link on the lesson card — official, no vetting needed;
+   just match the level;
+2. **the student's own games** (`95` §5);
+3. **`/api/puzzle/next?angle=<theme>&difficulty=easier`** (Lichess puzzle API);
+4. **a public study** — only after vetting: `verify_study.py <id> --depth 14`, then read
+   level, language and size (`95` §9). Engine-clean is not enough: it must fit this student.
+
+The chosen positions can be turned into a gamebook study for interactive feedback (`95` §7).
+
 ## Behaviour rules
 
 - **Be a teacher, not a list.** No numbered "fix list" lecture: every diagnosis becomes

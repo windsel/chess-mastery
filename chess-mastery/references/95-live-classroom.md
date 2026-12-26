@@ -140,8 +140,8 @@ From `analysis/deep*/<uuid>.json` (+ PGN replay to get the FEN): per ply there a
 ## 6. Lesson design (see also 96/97)
 
 - **The lesson plan is `96-curriculum.md`** (36 lessons, 5 phases, from all three learning
-  books — Rozman + Capablanca + Euwe) with progress in `97-progress.md` and the 12-week
-  rhythm in `98-study-plan.md`; a lesson chat picks ONE lesson from there.
+  books — Rozman + Capablanca + Euwe) with progress in `97-progress.md` and the learning
+  guide in `98-study-plan.md` (no timeline); a lesson chat picks ONE lesson from there.
 - Lesson shape: warm-up (2 positions from the review queue) → concept (3–5 min) → 2–3 worked
   examples (one from the card's Euwe line, guess-the-move) → 6–8 positions ALL of that one
   theme (2–4 moves deep, easiest first) → teach-back → debrief + review dates in

@@ -1,5 +1,9 @@
 # Chess Mastery — a Hermes skill (shareable)
 
+<p align="center">
+  <img src="thumbnail.png" alt="Chess Skill — Hermes Personal Chess Teacher" width="760">
+</p>
+
 A chess teacher skill for Hermes Agent. From the Discord post:
 
 > hermes becomes your teacher, analyze your games to create a personalized profile of you

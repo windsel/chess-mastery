@@ -5,6 +5,8 @@
     study_tools.py import <studyId> <file.pgn> [--mode gamebook] [--orientation white]
     study_tools.py export <studyId> [--out file.pgn]
     study_tools.py chapters <studyId>
+    study_tools.py fetch <studyId> [--out file.pgn]     public study, no token
+    study_tools.py byuser <username>                    public study list (NDJSON)
 """
 import argparse
 import json
@@ -91,6 +93,36 @@ def cmd_chapters(a):
         print(f" {i}. {c} {n}")
 
 
+def get_public(path, accept="application/x-chess-pgn"):
+    """No-auth GET for public content (study PGN, user study list)."""
+    req = urllib.request.Request(BASE + path, headers={"Accept": accept, "User-Agent": "hermes-chess"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def cmd_fetch(a):
+    txt = get_public(f"/api/study/{a.study}.pgn")
+    if a.out:
+        Path(a.out).write_text(txt)
+        print("wrote", a.out, len(txt), "bytes")
+    else:
+        print(txt[:3000])
+    names = re.findall(r'\[ChapterName "([^"]*)"\]', txt)
+    print("chapters:", len(names))
+    for i, n in enumerate(names, 1):
+        print(f" {i}. {n}")
+
+
+def cmd_byuser(a):
+    txt = get_public(f"/api/study/by/{a.user}", "application/x-ndjson")
+    for line in txt.strip().splitlines():
+        try:
+            d = json.loads(line)
+            print(d["id"], d["name"][:110])
+        except Exception:
+            pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -119,6 +151,13 @@ def main():
     p = sub.add_parser("chapters")
     p.add_argument("study")
     p.set_defaults(fn=cmd_chapters)
+    p = sub.add_parser("fetch")  # public study PGN, no token needed
+    p.add_argument("study")
+    p.add_argument("--out", default=None)
+    p.set_defaults(fn=cmd_fetch)
+    p = sub.add_parser("byuser")  # public study list of an author (e.g. lichess)
+    p.add_argument("user")
+    p.set_defaults(fn=cmd_byuser)
     a = ap.parse_args()
     a.fn(a)
 

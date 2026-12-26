@@ -215,3 +215,51 @@ GET  /api/study/{id}.pgn               export (list chapter ids, verify)
 - `fen` challenges are standard chess only; don't send Chess960/odds.
 - Verify a `best_uci` against its FEN before using it: `chess.Board(fen).parse_san(best)`.
 - **Cloudflare blocks headless browsers on lichess.org** — verify pages via the API instead.
+
+
+## 9. Public Lichess studies — finding, vetting, using
+
+Other people's public studies are free lesson material: real annotations, chapter names,
+gamebook drills. But they are user content — anyone can publish an error. Use them only
+after vetting, and pick by the student's lesson/level, not by what looks nice.
+
+### Find
+- `web_search("site:lichess.org/study fork tactics beginner")` → study URL + title.
+- Official Lichess account: `python3 scripts/study_tools.py byuser lichess` → 460 studies
+  (championship annotations, puzzle packs, model games).
+- Study URL form: `lichess.org/study/<id>` (or `/study/<id>/<chapterId>`).
+- `lichess.org/study/search?q=` is Cloudflare-blocked for headless browsers — don't fight
+  it, use web search.
+
+### Fetch (no token needed)
+- `python3 scripts/study_tools.py fetch <id> --out study.pgn` or GET
+  `https://lichess.org/api/study/<id>.pgn`.
+- Chapters carry `[ChapterName]`, `[StudyName]`, `[Annotator]` (the author), `[FEN]` when
+  the start position is set, comments as PGN comments, and variations (the wrong-move
+  branches of a gamebook).
+
+### Vet before giving it to a student (mandatory)
+- **Engine check:** `python3 scripts/verify_study.py <id> --depth 14` (or a saved .pgn).
+  It replays each chapter's mainline with Stockfish and prints the worst move per chapter
+  as a cp loss (mover POV): `ok` < 100, `warn` 100–250, `BAD` >= 250.
+- Then read, because the engine cannot judge level fit:
+  1. **Theme + level** — read the title and the first comments. "Beginner"/"Intro" fits a
+     ~1000 player; "advanced"/"master" does not. Compare with the profile (rating, leaks,
+     openings). A study can be correct and still be too hard or too easy — skip it.
+  2. **Flagged moves** — a `BAD` move is fine only when the chapter comment says the move
+     is deliberately bad ("why does Nf6 fail?"). Otherwise don't use that chapter.
+  3. **Claims** — "mate in 2", "wins the bishop": verify on the board/engine. Studies
+     miscount often.
+  4. **Validity** — FEN parses, side to move matches the text, `[Variant "Standard"]`.
+  5. **Language + length** — comments in a language the student reads (else use only the
+     positions); <= about 8–10 chapters per lesson, otherwise pick chapters by name.
+  6. **Still public** — `fetch` works with no token; note the URL.
+
+### Use
+- Homework: link the study (or the chapter URL) next to the lesson card and say which
+  chapters to do.
+- Or copy chapters into the student's own study: `study_tools.py import <ownStudy>
+  selected.pgn --mode gamebook` — add a comment crediting the author + URL.
+- Always credit: "study by <author>: <url>".
+- If it fails a check, skip it. Fallbacks: a set built from the student's own games, or
+  `/api/puzzle/next?angle=<theme>`.

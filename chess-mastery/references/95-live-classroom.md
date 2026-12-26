@@ -263,3 +263,18 @@ after vetting, and pick by the student's lesson/level, not by what looks nice.
 - Always credit: "study by <author>: <url>".
 - If it fails a check, skip it. Fallbacks: a set built from the student's own games, or
   `/api/puzzle/next?angle=<theme>`.
+
+
+### Official Lichess Practice — interactive lessons to assign directly
+
+https://lichess.org/practice — Lichess's own 32 interactive lessons in 5 groups: Checkmates
+(7), Fundamental tactics (8), Advanced tactics (10), Pawn endgames (3), Rook endgames (4).
+Each is a guided gamebook with hints and retries; official, so no vetting needed — just
+match the level.
+
+- Per-lesson deep links are in `96-curriculum.md` ("**Lichess practice**" lines).
+- Deep-link form: `https://lichess.org/practice/<group>/<slug>/<chapterId>` (the chapter id
+  is also a study id: `https://lichess.org/api/study/<id>.pgn` works).
+- For a stronger player skip the basic ones (Piece Checkmates I, Checkmate Patterns I) and
+  use Checkmate Patterns III–IV, Intermediate/Practical Rook Endings and Advanced tactics.
+- Use as homework or as the practice phase of the lesson (then ask what they saw).

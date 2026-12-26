@@ -116,3 +116,28 @@ each is taught. Load this when a chess word needs unpacking for the student.
   pieces ready); without one, "attain them rather than attack immediately" (§30).
 - **Lose a tempo deliberately** — in R+P endings, hand back the zugzwang by wasting a move
   (G25 p.303–304).
+
+## Vocabulary from the added books (14–18)
+
+- **Static vs dynamic advantage** — static = permanent (material, pawn structure, space, safe
+  king); dynamic = temporary (lead in development, uncastled king); "take every opportunity to
+  create static advantages" (ref 17, ch.1).
+- **Support point / Knight ladder** — a quiet square a knight can occupy that no enemy pawn can
+  attack; the 3rd/4th/5th/6th-rank ladder of knight value (ref 17, p.45–49).
+- **"Pigs on the 7th"** — doubled rooks on the seventh rank (ref 17, p.73); **Alekhine's Gun** —
+  queen behind doubled rooks on a file (ref 17, p.70).
+- **Five conditions for an attack** — (1) space near his king, (2) superior force there,
+  (3) weakened pawn cover, (4) a lead in development, (5) both sides attacking → tempo beats
+  material (ref 17, p.177–178).
+- **Minority attack** — pawns on the side with fewer pawns advance to weaken the enemy
+  majority (ref 18, ch.5). **Colour complex** — the light/dark squares a side can no longer
+  defend once its pawns sit on the other colour (ref 18, ch.6). **Capacity** — Stean's test for
+  space: how many squares a side can usefully occupy (ref 18, ch.7).
+- **Staircase / The Box** — Silman's two beginner mates: two heavy pieces drive the king to the
+  edge in steps; or shrink the box with queen/rook + king (ref 16, p.3–19).
+- **Deep Freeze** — one pawn freezing two of the enemy's (ref 16, p.67–69). **Fox in the Chicken
+  Coup** — the king abandons the passer and eats the undefended pawns (ref 16, p.66–67).
+  **Trébuchet** — whoever moves loses (ref 16, p.97–100). **Triangulation / Outflanking** —
+  king manoeuvres to give the opponent the move / to gain ground on the other file (ref 16,
+  p.170–176). **Vancura position** — the drawing resource against a rook-pawn on the sixth
+  (ref 16, p.232–234).

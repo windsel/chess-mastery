@@ -1,5 +1,7 @@
 # 05 — Alexander Alekhine: Master of Attack (Raetsky & Chetverik, Everyman 2004)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 ## What this book actually is
 - **Authors:** Alexander Raetsky & Maxim Chetverik (two IMs, writing from Voronezh; thanks to John Shaw & Jacob Aagaard, Oct 2004). **Publisher:** Everyman Chess, 2004, ISBN 1-85744-372-1. Series advisor Garry Kasparov; commissioning editor Byron Jacobs.
 - **Not a best-games collection.** It is an **exercise book**: each chapter = a short essay on one aspect of Alekhine's combinative play + 2–5 fully annotated model games + a "Combinations for Solving" set. 153 puzzles total, each with an "Alekhine Tip" hint (Ch 9) and a full solution (Ch 10, p.95–179).

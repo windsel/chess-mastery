@@ -1,5 +1,7 @@
 # 03 — Alekhine, *107 Great Chess Battles* (notes 1939–46; ed./tr. E.G. Winter, OUP 1980)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 107 games Alekhine annotated for the press between 1939 and his death: Buenos Aires 1939 Olympiad is the bulk, plus Munich 1942, Prague 1943, Cracow 1940/42, Madrid 1941/43/45, Salzburg 1942, Gijón 1944, Saragossa 1944, and the 1942 Reshevsky–Kashdan match (games 2, 4, 16, 17, 60, 63, 70, 78–81). Page refs are the book's own. **Pre-engine**: every evaluation here is arguable (verify: engine); the OCR scrambles move numbers, so check a score on the board before quoting it to a student.
 
 ## Alekhine's method — what he actually looks at

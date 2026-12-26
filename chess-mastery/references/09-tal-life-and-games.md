@@ -1,5 +1,7 @@
 # 09 — Tal, *The Life and Games of Mikhail Tal* (Cadogan 1997, ed. John Nunn; orig. RHM 1976)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 Tal's autobiography, written as a dialogue with an unnamed "Journalist" (Ch1 is wholly in that form), with **100 of his own games** fully annotated by him — games 8, 11–13, 16–18, 23, 29 jointly with Koblents, 87, 88, 92 with Kirilov (Acknowledgements, p.7). Career stops at 1975 (last game: G100, Böhm–Tal, Alekhine Memorial, Moscow 1975, p.489–492). The 1997 edition adds Nunn's foreword (p.6, written after Tal died 28 June 1992), the record table to 1992 (p.9–16) and algebraic notation. Chapter page ranges: Ch1 17–59 · Ch2 60–104 · Ch3 105–159 · Ch4 160–229 · Ch5 230–295 · Ch6 296–330 · Ch7 331–392 · Ch8 393–463 · Ch9 464–491.
 Page refs below are **printed** pages; OCR markers run +1 (marker 66 = p.65). The book has **no closing essay** — it ends on a game. All analysis is 1970s: every "wins"/"!" is a hypothesis, **(verify: engine)**.
 Sibling: **08-tal-attack.md** is Tal's *teaching* manual (nine symptoms, assault ratio, sac budget, h7/g7 walls). Use 08 for technique; use this file for the man — how he decided, what he admitted, the career and the Soviet machine — and for the games. Don't re-teach 08's content from here.

@@ -1,8 +1,9 @@
 # 90 — Teaching playbook (how to teach from the books)
 
 Used by every lesson chat and every coaching answer. The lesson cards are in
-`96-curriculum.md` (from all **three learning books** — Rozman, Capablanca and Euwe); the
-tracker is `97-progress.md`; the 12-week study plan is `98-study-plan.md`; the player profile
+`96-curriculum.md` (from all the **learning books** — Rozman, Capablanca, Euwe, Chernev,
+Seirawan ×2, Silman, Stean); the
+tracker is `97-progress.md`; the learning guide (no timeline) is `98-study-plan.md`; the player profile
 is `93-player-profile.md`.
 
 ## The lesson format (what actually teaches)
@@ -35,6 +36,13 @@ Order of preference for the 6–8 positions of the lesson's one theme:
 3. **`/api/puzzle/next?angle=<theme>&difficulty=easier`** (Lichess puzzle API);
 4. **a public study** — only after vetting: `verify_study.py <id> --depth 14`, then read
    level, language and size (`95` §9). Engine-clean is not enough: it must fit this student.
+
+The lesson cards cite reference files by number (`01` Rozman, `02` Capablanca, `11` Euwe,
+`14` Chernev Logical Chess, `15` Winning Chess Tactics, `16` Silman Endgame Course,
+`17` Winning Chess Strategies, `18` Simple Chess) on three lines — `Source`, `Euwe`, `More`.
+Load all of them for the lesson; the books themselves are teacher material and are not needed
+at the table (every reference is standalone, and the two model-game strands have PGNs in
+`references/games/`).
 
 The chosen positions can be turned into a gamebook study for interactive feedback (`95` §7).
 

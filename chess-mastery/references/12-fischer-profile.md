@@ -1,5 +1,7 @@
 # 12 — Fischer, *Bobby Fischer: Profile of a Prodigy* (Frank Brady; Dover reprint of the 1973 rev. ed., orig. 1965)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 Brady's biography plus **90 annotated games** (pp. 271–403), 31 chapters. The prose is the best part: how Fischer studied, prepared and behaved from age 6 to the 1972 title. Games are in **descriptive notation**, with light notes by Brady (some corrected by Robert Burger) — the scores are OCR-damaged in places and the annotations are thin, so use this book for *method and story*, not for deep analysis. Pre-engine throughout: every "!" and every evaluation is the book's opinion **(verify: engine)**. Page numbers below are the book's printed pages (chapter starts: I p.1, X p.83, XIX p.142, XXV p.189, XXXI p.258; games 271–403).
 
 ## 1. The story in twelve lines

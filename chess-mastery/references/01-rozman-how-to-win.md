@@ -1,5 +1,7 @@
 # Levy Rozman — *How to Win at Chess* (Ten Speed Press, 2023)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 - IM Levy Rozman (GothamChess), peak 2430. A modern beginner→intermediate course, deliberately built from 3-piece mates upward rather than from the 32-piece board.
 - Structure: Basics/notation/scoring/practice (p.13–25) · **Part One**, ch. 1–8, written for 0–800 Elo (p.26) · **Part Two**, ch. 9–15, written for 800–1200 (p.142) · Key Terms (p.330–334).
 - Page refs are the source-PDF page markers (ebook pagination; the print edition runs shorter — the index puts Ch. 15 at pp. 208–249 vs p.267–329 here).

@@ -1,5 +1,7 @@
 # 02 — Capablanca, *Chess Fundamentals* (1921; 1934 preface)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 Rules as defaults, in the book's own words where the wording matters. The 1934 preface (p. iii) is the thesis: "the tactics may change but the strategic fundamental principles are always the same" — hypermodern theory is those principles through new tactics.
 
 **Extraction gap:** diagrams and game scores were lost (pp. 45–61 are image-only). Numbered "Examples" are cross-referenced in the prose but their move lists are gone — rebuild any line on a board before quoting it (verify: engine). Page refs are the book's own numbering.

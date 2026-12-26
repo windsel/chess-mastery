@@ -1,5 +1,7 @@
 # 10 — Nezhmetdinov, *Nezhmetdinov's Best Games of Chess* (Caissa Editions 2000)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 The book Nezhmetdinov wrote himself, translated by Karen Taylor and edited by Dale Brandreth, Jack O'Keefe and Richard Cantwell; "analysis checked by Richard Cantwell and Fritz 6.0" (p. i). **Read it with 06, not instead of it.** 06 = Pishkin's thematic 100 games with a third party correcting Nezh; this = **chronological, 72 games plus 32 titled middlegame/endgame fragments, in Nezhmetdinov's own first-person notes**. 06 supplies the themes and cross-checks; this supplies the voice, the self-criticism, the preparation habits, the exact page where each opening idea was played, and the editors' engine/database brackets. Cite by game number (this book's own numbering) or opponent + year — 06's and this book's page numbers are unrelated. Page refs below are this book's **printed** pages (PDF page = printed + 7). Cover blurb says "over 100 games"; that counts the 32 fragments.
 
 ## 1. Map (chronology = the teaching order)

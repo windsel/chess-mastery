@@ -1,5 +1,7 @@
 # 13 — Plisetsky & Voronkov, *Russians versus Fischer* (Chess World, 1994)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 The Soviet side's own file on the "Fischer problem": ~100 Fischer games against Soviet players annotated by his opponents and their coaches, plus coaches' council minutes, training plans and confidential letters (Tal, Petrosyan, Keres, Smyslov, Bondarevsky). Not a how-to book — it is (a) a many-eyed scouting report on Fischer, (b) a record of how a state machine prepared for one opponent, and (c) the best existing portrait of match psychology from the losing side. Page refs are the txt page markers (`===== PAGE n`); printed numbers run one lower. Pre-engine and partisan throughout: "won", "refuted", "missed", "drawn" are hypotheses — **(verify: engine)** before quoting a line to the student. OCR is noisy; never trust a score without a board.
 
 ## Map of the book

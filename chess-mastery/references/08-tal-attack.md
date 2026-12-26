@@ -1,5 +1,7 @@
 # 08 — Tal & Damsky, *Attack with Mikhail Tal* (Batsford, tr. Ken Neat 1994)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 Tal's teaching book, written as a dialogue with Iakov Damsky (I.D. asks, M.T. answers) and finished days before Tal died (postscript, p.179). Nine chapters = **nine "symptoms" of a position** that signal an attack; each chapter has illustrative games drawn from Tal's own best-attack prize collection, then 2–6 exercises ("What Would You Have Played?", 36 total, answers p.167–178 given as full annotated games — mostly Tal's own). Page refs below are the book's printed pages; the OCR scan markers run **+5** (marker 32 = printed p.27). Pre-engine throughout: every "!" is a hypothesis — **(verify: engine)** before quoting a line to the student. OCR is noisy (moves and names garbled) — never quote a score without a board.
 
 ## What the book claims to be (Introduction, p.vii–viii)

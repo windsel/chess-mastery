@@ -1,5 +1,7 @@
 # 07 — Alekhine, *My Best Games of Chess 1908–1937* (Russell Enterprises 2013; both volumes in one, algebraic)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 **220 games, every one annotated by Alekhine** — Vol. 1 = 1908–23 (games 1–100), Vol. 2 = 1924–37 (101–220), renumbered continuously here. Front matter: Kingston's preface (pp. 7–9), Zaitsev's foreword (pp. 10–16), Du Mont's memoir (17–22), career tables (23–26). Back matter: the **Vidmar appendix on two rooks vs rook + knight (p.501)**, the omnibus Chapter XXVII of simultaneous / blindfold / consultation games (205–220, pp. 706–754), indexes (755–765). No epilogue: the original volumes' framing is gone; the appendix plus Chapter XXVII are the only "extra" material. **There are no engine notes in the book** — the Rybka 3 corrections are a separate free PDF (p. 8), not in this text. Every evaluation below is therefore 1920s–40s analysis: **(verify: engine)** before repeating.
 
 ## Overlap with 04, and how to divide the work

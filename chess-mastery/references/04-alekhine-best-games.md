@@ -1,5 +1,7 @@
 # 04 — Alekhine, *Alexander Alekhine's Best Games* (Batsford 1996, algebraic)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 118 games, 1908–1942, selected by Keene; **games 1–109 annotated by Alekhine**, 110–118 by C.H.O'D. Alexander; all footnotes by **John Nunn** (some marked GB = Graham Burgess), plus Nunn's embedded `[IN:]` analysis in game 118. Foreword by Kasparov (p. 6), Nunn's Introduction (p. 7), Index of Openings (p. 304). Page refs below are the book's own printed pages.
 
 **Extraction note:** diagrams are gone and the OCR mangles notation and verdicts (`!`/`?`, `1i'` for Q, `tD` for N). Rebuild any concrete line on a board before quoting it; treat move sequences here as clues, not sources. Alekhine's prose verdicts and Nunn's footnotes survived better than the move text.

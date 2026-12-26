@@ -1,5 +1,7 @@
 # 06 — Nezhmetdinov, *Super Nezh: Chess Assassin* (Alex Pishkin, Thinkers' Press 2000)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 100 annotated games of Rashid Nezhmetdinov (1912–1974), grouped **by theme, not chronology**: Bio (p. 17), Masterpieces (27 games), The Fight, Attack, Defense & Counterattack, Strategy, Opening Novelties, The Endgame, Small Raisins (short combos), plus Opponents, an openings index, crosstables and a 450-game disk. Each chapter restarts its own game numbering, so cite by **players + event + year**. Page refs below are the book's. **Pre-engine**: Pishkin corrects Nezh's own notes but no computer checks them — every "!" is a hypothesis (verify: engine). The OCR interleaves the two columns and garbles scores; put a game on a board before quoting moves to the student.
 
 ## 1. The man (p. 17–32)

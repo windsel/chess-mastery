@@ -1,6 +1,10 @@
 # 11 — Euwe & Meiden, *Chess Master vs Chess Amateur* (1963)
 
+> **Standalone:** everything needed to teach this material is stated in this file. Page numbers are provenance from the printed book, not a lookup you have to make.
+
 25 games, master against amateurs of rising strength (beginner → coffeehouse → book player). Each game is chosen for **one** typical amateur error and the master's standard punishment, so the book reads as a catalogue of amateur failure modes, not a games collection. The original is descriptive; moves below are modern algebraic. Page refs are book pages (printed in the OCR text). Scores cross-checked against the algebraic transcription in lichess study `es6lMC7X`; diagrams are lost in the OCR.
+
+**Game scores in the skill:** `references/games/euwe-master-vs-amateur.pgn` — all 25 games, `Euwe G1` … `Euwe G25`, legal-move checked. Play a game from the PGN for the guess-the-move drill (`96` → the Euwe strand); this file gives the error, the punishment and the quotation for each move.
 
 ## The thesis (Preface p. v; §1–13, p. ix–xv)
 

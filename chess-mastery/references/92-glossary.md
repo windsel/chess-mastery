@@ -97,3 +97,22 @@ each is taught. Load this when a chess word needs unpacking for the student.
   Black gambits are usually traps (ref 01 ch.12).
 - **En passant** — capture of a pawn that has just moved two squares (legal move, rarely
   a motif).
+
+## Euwe's vocabulary (ref 11)
+
+- **Error classes** (Euwe §10) — the three amateur labels: (a) aimless ("in order to be
+  moving"), (b) material over development, (c) tension–diagonal–king. Used to tag every blunder.
+- **Progressive evil** — "three errors in the same game are much more serious than three
+  times one error" (Euwe §7): each weak move buys the master another increment.
+- **Sum of pressure** — the master adds up *all* the opponent's pressure; the amateur answers
+  only the last threat (§24).
+- **Tempo exchange rate** — a tempo is not a fixed unit: decisive in wild positions,
+  worthwhile in open ones, worthless in closed, decisive again in the endgame (G15, p.156).
+  **Half-tempo** — a small developing move (Be2/Bd2) worth half a move.
+- **Step-check** — improving the queen with checks only, before allowing any other move (G14
+  p.154) — the in-between move in attacking form.
+- **"Pieces count only when they are active"** — material is a proxy for activity (G19 p.222).
+- **Characteristic** — the feature that justifies an attack (mass on the wing, weakened king,
+  pieces ready); without one, "attain them rather than attack immediately" (§30).
+- **Lose a tempo deliberately** — in R+P endings, hand back the zugzwang by wasting a move
+  (G25 p.303–304).

@@ -18,15 +18,21 @@ old theory is wrong. It:
 - answers chess questions from the books (opening, middlegame, endgame, classics)
 - imports your games (chess.com public API / Lichess), builds a personal player profile
   from engine analysis of your whole archive
-- builds your lesson plan from those books, adapted to your level from the profile (a 36-lesson
-  starter template is included; it gets reshaped per player)
+- builds your lesson plan from those books — **all three learning books** (Rozman, Capablanca,
+  Euwe) appear in every lesson — adapted to your level from the profile (a 36-lesson starter
+  template is included; it gets reshaped per player), with a 12-week study rhythm in `98`
 - teaches live: interactive Lichess study lessons (gamebook) and real games against the
   coach through the Lichess Bot API.
+
+The library covers the three instruction books plus ten classics; `99-library-gaps.md` is the
+audit of what is missing and what to buy next.
 
 ## When to Use
 
 - "analyse my game", "why was my move bad", "what should I have played"
 - "lesson 3", "next lesson", "where am I in the course", "teach me"
+- "what should I study", "study plan", "make me a plan" → `98-study-plan.md` + `97-progress.md`
+- "which chess books should I get" → `99-library-gaps.md`
 - "how do I improve at chess", "explain this tactic", "what's the plan in this position"
 - opening, middlegame or endgame questions; "what would Tal/… play here"
 - studying a classic attacker: Tal, Alekhine, Nezhmetdinov, Fischer, Capablanca
@@ -57,18 +63,22 @@ old theory is wrong. It:
    phase, openings actually played, conversion, blunder profile, time usage, ranked
    weaknesses, map to lessons.
 4. **Build the player's curriculum** — `references/96-curriculum.md` is a starter template
-   (36 lessons, 5 phases, written for roughly 800–1300). Use the profile to reshape it for
-   this player: keep, drop, reorder or add lessons (a 1500+ player needs harder material and
-   other books; a 900 player needs longer in phases 1–2). Record the final sequence in
-   `references/97-progress.md` (copy the template).
+   (36 lessons, 5 phases, from Rozman + Capablanca + Euwe, written for roughly 800–1300). Use
+   the profile to reshape it for this player: keep, drop, reorder or add lessons (a 1500+
+   player needs harder material and other books; a 900 player needs longer in phases 1–2).
+   Record the final sequence in `references/97-progress.md` (copy the template), and set the
+   12-week rhythm from `references/98-study-plan.md`.
 
 ## How a lesson is built (the full recipe)
 
+0. **Warm-up (retrieval, 3–5 min)** — two positions from the review queue in `97-progress.md`
+   (last lesson + one from 3+ weeks back). The student solves, you correct.
 1. **Pick the lesson** — read `97-progress.md`, take the first lesson not marked `done`;
-   load its card in `96-curriculum.md`, the book reference it cites, and the player profile
-   (`93-player-profile.md`) for level.
+   load its card in `96-curriculum.md`, the book references it cites (Rozman/Capablanca +
+   Euwe), the week's row in `98-study-plan.md`, and the player profile (`93-player-profile.md`).
 2. **Teach the idea (3–5 min)** — the one idea from the book (quote the chapter), then 2–3
-   worked examples (from the book or the student's own games).
+   worked examples (from the book or the student's own games; one from the card's Euwe line,
+   "cover the master's move, guess, compare").
 3. **Choose the practice** — 6–8 positions, ONE theme, 2–4 moves deep, easiest first:
    - **Official Lichess Practice** — the `**Lichess practice**` link on the lesson card
      (lichess.org/practice). Official interactive lesson: safe, no vetting needed, just
@@ -82,9 +92,11 @@ old theory is wrong. It:
      read it for level, language and size (`95` §9). Never assign an unvetted study.
    - **Build a gamebook study** — chosen positions → PGN → `study_tools.py create` +
      `import <id> file.pgn --mode gamebook` (instant right/wrong feedback, no clock).
-4. **Debrief** — what was missed, one takeaway; log it in `97-progress.md` (status, date,
-   one line in the session log).
-5. **Homework** — the practice link or the study URL (credit the author) so the student can
+4. **Teach-back** — one question: the student names the motif / says the idea in their own
+   sentence. If they cannot, the lesson stays `doing`/`review` (not `done`).
+5. **Debrief** — what was missed, one takeaway; log it in `97-progress.md` (status, date,
+   one line in the session log) and add the review-queue rows (1 / 3 / 7 / 21 days).
+6. **Homework** — the practice link or the study URL (credit the author) so the student can
    redo it between chats.
 
 Never mix themes; never a one-move quiz with no concept; never a numbered "fix list".
@@ -121,8 +133,10 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
 - `references/93-player-profile.md` — the player profile template to fill from the pipeline (run the pipeline, then fill every `<...>`).
 - `references/94-rapid-analysis-pipeline.md` — the batch profiling pipeline (screen → select → deep → aggregate), engine parallelism settings, selection rules, python-chess / mate-score pitfalls.
 - `references/95-live-classroom.md` — live teaching infra: Lichess bot account + `lichess_bridge.py` (stream · move · chat · challenges, 20 s challenge-expiry trap, auto-accept watcher), the watcher→analysis→reply loop, Lichess **study gamebook** interactive lessons via API (`study:write`, `study_tools.py`), study quirks, public-study search + vetting (`scripts/verify_study.py`), mining positions from games.
-- `references/96-curriculum.md` — a 36-lesson curriculum **template** from Rozman + Capablanca (5 phases: tactics, endgames, opening principles, middlegame strategy, putting it together), written for ~800–1300 players and to be reshaped per profile; each lesson: source chapter, the one idea, pitfalls, practice brief, mastery test.
-- `references/97-progress.md` — the course tracker template (status of all 36 lessons + session log).
+- `references/96-curriculum.md` — a 36-lesson curriculum **template** from **Rozman + Capablanca + Euwe** (5 phases: tactics, endgames, opening principles, middlegame strategy, putting it together), written for ~800–1300 players and to be reshaped per profile; each lesson: a `**Source**` line (Rozman/Capablanca), an `**Euwe**` line (game G1–G25 or section), the one idea, pitfalls, practice brief, mastery test; plus the Euwe model-game strand (core 12) and Euwe's error classes.
+- `references/97-progress.md` — the course tracker template: 36 lessons, the 12-week plan table, the review queue (spaced retrieval), the Euwe 12-game strand, benchmarks, weekly + session log.
+- `references/98-study-plan.md` — the 12-week study plan template: baseline → targets, the shape of a week, how to study each learning book (Euwe guess-the-move, Capablanca positions-without-moves, Rozman's ladder), the 1/3/7/21-day retrieval schedule, the reading track, play rules (15+10, checklist, 10-second reset), checkpoints at weeks 4/8/12.
+- `references/99-library-gaps.md` — library audit + shopping list: what the 13 books cover, the real instruction gaps, Priority A/B/C books with levels and where each plugs into the lessons, what to skip now, file-naming for new PDFs, sources.
 - `references/92-glossary.md` — chess terms used across the references. → explaining a word.
 - `references/91-engine-checks.md` — Stockfish opening-verdict table, `(verify: engine)` convention, recipe to test any claim. → checking old theory.
 
@@ -152,9 +166,11 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
 3. **Game review.** `scripts/analyze_game.py --last --depth 14` → pick the 2–3 costliest
    moments → tie each to a concept → one drill to finish.
 4. **Lesson chats.** One chat = ONE lesson from `96-curriculum.md`. Open `97-progress.md` to
-   find the first not-`done` lesson, load that lesson's source book reference, then teach:
-   concept (3–5 min) → 2–3 worked examples → 6–8 practice positions of that single theme
-   (2–4 moves deep) → debrief logged back in `97-progress.md`.
+   find the first not-`done` lesson, load that lesson's source references (Rozman/Capablanca +
+   Euwe) and the week's row in `98-study-plan.md`, then teach: warm-up (2 review-queue
+   positions) → concept (3–5 min) → 2–3 worked examples (one from the Euwe line) → 6–8
+   practice positions of that single theme (2–4 moves deep) → teach-back → debrief logged back
+   in `97-progress.md` with review dates.
 5. **Profile rebuild / whole-archive analysis.** Follow `94-rapid-analysis-pipeline.md`:
    screen all games at low depth → pick the most instructive slice by rule (not most
    recent) → deep pass at **depth 20–22** with many 1-thread engines → aggregate → write /
@@ -171,6 +187,11 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
    a background watcher wakes the agent when the move arrives → Stockfish eval → teacher
    note in chat → reply move → next watcher. For drills prefer a Lichess study in
    **gamebook** mode (interactive lessons: instant right/wrong feedback, no clocks).
+8. **Study plan / pacing.** Load `98-study-plan.md` + `97-progress.md`: where the student is
+   in the 12-week table, this week's 3 lessons / Euwe game / reading, and what the next
+   checkpoint measures. A missed week extends the block — never double up. At weeks 4 / 8 / 12
+   re-analyse the games played in the block (depth 20–22, `94`) and update the benchmarks in
+   `97`; when the block ends, update `93`/`90` and choose the next block from `99`.
 
 ## Pitfalls
 
@@ -193,8 +214,16 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
   API; the Lichess Board/Bot API does (`95-live-classroom.md`).
 - **A bot→human challenge expires after ~20 s unseen** — have the student challenge the
   bot and auto-accept it in the event watcher.
-- **Lesson format is fixed**: concept first, one theme per lesson, multi-move practice.
-  Five unrelated one-move "find the best move" puzzles is an exam, not a lesson.
+- **Lesson format is fixed**: concept first, one theme per lesson, multi-move practice, and a
+  teach-back before `done`. Five unrelated one-move "find the best move" puzzles is an exam,
+  not a lesson.
+- **Use all three learning books** — a Rozman-only or Capablanca-only lesson is a bug; every
+  card has an `**Euwe**` line (say so when Euwe has no material for that theme).
+- **Euwe's OCR is two-page spreads** — page pairs repeat (Games 19–20, 25 region) and some move
+  numbers are off by 10. Quote moves from the algebraic score in `11`, never the OCR.
+- **The review queue is not optional** — no lesson is `done` without the teach-back and a
+  later retrieval (`98` §5).
+- **Do not widen the reading list mid-block** — `99` is for between blocks.
 
 ## Verification
 
@@ -202,7 +231,7 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
 printf 'position startpos\ngo depth 12\nquit\n' | ${STOCKFISH:-stockfish} | grep bestmove
 python3 <skill_dir>/scripts/analyze_game.py --games <file.json> --last --depth 10 | head -5
 # reference index ↔ files must reconcile (empty diff prints INDEX_OK)
-diff <(grep -o 'references/[0-9a-z-]*\.md' <skill_dir>/SKILL.md | sort -u) \
+diff <(grep -o 'references/[0-9][0-9]-[0-9a-z-]*\.md' <skill_dir>/SKILL.md | sort -u) \
      <(ls <skill_dir>/references | sed 's|^|references/|' | sort) && echo INDEX_OK
 ```
 Both engine commands return output; `skill_view(name="chess-mastery")` lists every

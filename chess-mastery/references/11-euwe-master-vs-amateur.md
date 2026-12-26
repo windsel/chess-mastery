@@ -25,7 +25,10 @@
 - **Beginner** — "almost total lack of purpose", lost pieces, initiative surrendered early. Games 1–8.
 - **Coffeehouse player** — non-book, plausible, tactically sharp from experience; hands over small weaknesses the master accumulates. Games 9–14, 17–20.
 - **Book player** — accurate opening, then no strategy, "simply playing the game from move to move"; errors start in the middlegame. Games 15–16, 21–25.
-- **~1100 level = book player's opening + beginner's tactical lapses.** His core reading: G3–G6, G8–G12, G16, G19, G23, plus the tempo rules in G9/G15.
+- **~1100 level = book player's opening + beginner's tactical lapses.** Core reading: G3–G6, G8–G12, G16, G19, G23, plus the tempo rules in G9/G15.
+- **How the course uses this book**: every lesson card in `96-curriculum.md` has an `**Euwe**`
+  line (game G# or section); the core 12 games are a one-a-week strand (`98` §6, tracker in
+  `97`); the error classes tag every blunder in review (`98` §4).
 
 ## Diagnostic catalogue — what the amateur did (game, page)
 

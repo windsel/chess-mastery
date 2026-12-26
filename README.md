@@ -6,16 +6,25 @@
 
 Turns your Hermes into a chess teacher with 13 books behind it (Capablanca, Rozman,
 Alekhine, Nezhmetdinov, Tal, Euwe, Fischer) and Stockfish as the referee. The books give
-the ideas, the engine decides if they still hold.
+the ideas, the engine decides if they still hold. All three instruction books — Rozman,
+Capablanca and Euwe — are cited in every lesson.
 
 ## What it does
 
 - **Your profile** — imports your chess.com games (public API, no login), screens the whole
   archive with Stockfish, deep-analyses the instructive ones, and writes up your accuracy
   by phase, your real openings, conversion rate, blunder patterns, time usage.
-- **One lesson per chat** — concept first, worked examples, then 6–8 positions of the same
-  theme (2–4 moves deep), and a debrief. Progress is tracked in the skill. The lesson plan
-  is built from your profile, so a 900 player and a 1600 player don't get the same lessons.
+- **One lesson per chat** — a two-position retrieval warm-up, concept first, worked
+  examples (one from Euwe's model games, guess-the-move), then 6–8 positions of the same
+  theme (2–4 moves deep), a teach-back and a debrief. Progress is tracked in the skill. The
+  lesson plan is built from your profile, so a 900 player and a 1600 player don't get the
+  same lessons.
+- **A study plan, not just lessons** — `98-study-plan.md` turns the 36 lessons into 12 weeks
+  of work: three sessions a week, one 15+10 game and review, 10–15 puzzles a day, one Euwe
+  model game a week, a reading track, spaced retrieval (1/3/7/21 days) and checkpoints at
+  weeks 4, 8 and 12.
+- **Library audit** — `99-library-gaps.md` says what the 13 books cover, which instruction
+  books are missing for a ~1100–1300 club player and in what order to buy them.
 - **Practice + studies** — every lesson comes with an official Lichess Practice link where
   one exists, or 6–8 positions built from your games, themed Lichess puzzles or vetted
   public studies; interactive gamebook studies can be built on the spot.
@@ -53,8 +62,10 @@ chess-mastery/
     93-player-profile.md        player profile template (fill from the pipeline)
     94-rapid-analysis-pipeline.md   screen → select → deep → profile
     95-live-classroom.md        Lichess bot API + gamebook studies
-    96-curriculum.md            a 36-lesson curriculum template to adapt to the player
-    97-progress.md              progress tracker template
+    96-curriculum.md            a 36-lesson curriculum template (Rozman + Capablanca + Euwe)
+    97-progress.md              progress tracker template (lessons, plan, review queue, strand)
+    98-study-plan.md            12-week study plan template (rhythm, reading, retrieval, checkpoints)
+    99-library-gaps.md          what the library covers, what's missing, what to buy next
   scripts/
     analyze_game.py             single-game review (accuracy + ranked blunders)
     lichess_bridge.py           Lichess bot CLI (whoami/upgrade/challenge/events/stream/move/chat)
@@ -68,6 +79,8 @@ chess-mastery/
   runs the pipeline (`94`), writes the profile.
 - **"Start lesson 1"** / **"next lesson"** / **"where am I in the course"** → a lesson chat
   from `96-curriculum.md` + `97-progress.md`.
+- **"Make me a study plan"** / **"what should I study"** → the 12-week plan in `98`.
+- **"Which chess books should I get"** → `99-library-gaps.md`.
 - **"Analyse this game"** / **"why was my move bad"** → single-game review.
 - **"Play me live on Lichess"** / **"make me a study lesson on the fork"** → `95`.
 

@@ -130,7 +130,7 @@ From `analysis/deep*/<uuid>.json` (+ PGN replay to get the FEN): per ply there a
 | Lesson type | Selection rule |
 |---|---|
 | **"What did his last move threaten?"** | the student's ply `is_me`, label blunder, 250 ≤ loss ≤ 1500, `phase == middlegame`, move 8–45, abs(cp_before) ≤ 600, previous (opponent) SAN has no `x`/`+` |
-| **Reset after opponent blunder** | previous ply is opponent's blunder (250–1500), the student's reply lost ≥ 80 while he was +150 |
+| **Reset after opponent blunder** | previous ply is opponent's blunder (250–1500), the student's reply lost ≥ 80 while they were +150 |
 | **Conversion** | game reached +3 (max ucp ≥ 300) and outcome ≠ W, the student's move lost ≥ 250 with eval ≥ +200 |
 
 - Avoid mate-score blowouts (loss ≥ 2000 or cp_before > 600) — not instructive at ~1100.
@@ -139,10 +139,13 @@ From `analysis/deep*/<uuid>.json` (+ PGN replay to get the FEN): per ply there a
 
 ## 6. Lesson design (see also 96/97)
 
-- **The lesson plan is `96-curriculum.md`** (36 lessons, 5 phases, Rozman + Capablanca) with
-  progress in `97-progress.md`; a lesson chat picks ONE lesson from there.
-- Lesson shape: concept (3–5 min) → 2–3 worked examples → 6–8 positions ALL of that one
-  theme (2–4 moves deep, easiest first) → debrief logged in `97-progress.md`.
+- **The lesson plan is `96-curriculum.md`** (36 lessons, 5 phases, from all three learning
+  books — Rozman + Capablanca + Euwe) with progress in `97-progress.md` and the 12-week
+  rhythm in `98-study-plan.md`; a lesson chat picks ONE lesson from there.
+- Lesson shape: warm-up (2 positions from the review queue) → concept (3–5 min) → 2–3 worked
+  examples (one from the card's Euwe line, guess-the-move) → 6–8 positions ALL of that one
+  theme (2–4 moves deep, easiest first) → teach-back → debrief + review dates in
+  `97-progress.md`.
 - **Preferred delivery for drills: a Lichess study in `gamebook` mode (§7)** — instant
   right/wrong feedback, retry built in, no clocks.
 - Rejected: a quiz of five unrelated "find the best move" positions from blunders, one

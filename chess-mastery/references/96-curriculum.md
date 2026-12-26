@@ -1,26 +1,47 @@
-# 96 — Curriculum template (Rozman + Capablanca)
+# 96 — Curriculum template (Rozman + Capablanca + Euwe)
 
 **This is a template, not a fixed course.** The 36-lesson ladder below is written for a
 roughly 800–1300 player. After profiling, reshape it for the player: skip what is already
 solid, reorder so the biggest leak comes first, add or replace lessons for their level
 (a 1600+ player needs harder books and positions; a 900 player spends longer in phases 1-2).
-Save the player's final sequence in `97-progress.md`.
+Save the player's final sequence in `97-progress.md`. The study rhythm that carries the
+course is `98-study-plan.md`.
 
 One chat = one lesson. Read `93-player-profile.md` (the player's numbers, if built),
-`90-teaching-playbook.md` (how to teach), this file (the lesson), the book reference it
+`90-teaching-playbook.md` (how to teach), this file (the lesson), the book references it
 cites, and `97-progress.md` (where the student is). Then design that single lesson.
+
+## The three learning books — what each is for
+
+| Book | Reference | What it gives the course |
+|---|---|---|
+| Rozman, *How to Win at Chess* (2023) | `01-rozman-how-to-win.md` | the ladder (3-piece mates → tactics → strategy), CCA, the training order, plain modern language |
+| Capablanca, *Chess Fundamentals* (1921) | `02-capablanca-fundamentals.md` | the classical principles and decision rules, the endgame method, the exercise style ("positions without the moves") |
+| Euwe & Meiden, *Chess Master vs Chess Amateur* (1963) | `11-euwe-master-vs-amateur.md` | the amateur's actual errors and the master's punishment; 25 model games = the "guess-the-move" laboratory and the error-classification scheme |
+
+Every lesson card names its Rozman/Capablanca source on the `**Source**` line and its Euwe
+material on the `**Euwe**` line (game numbers G1–G25 = the 25 games in `11`). Where a book has
+no material for that theme the card says so rather than silently dropping it. None of the
+three books is optional: the Euwe strand below is how his games are worked into the course.
 
 ## The lesson format
 
+0. **Warm-up — retrieval, 2 positions (3–5 min)** — the review queue in `97-progress.md`:
+   one from the last lesson, one from 3+ weeks back. No teaching yet; the student solves, you
+   correct. This is the spaced-retrieval slot (`98-study-plan.md` §5).
 1. **Concept first** — 3–5 min of reading: ONE idea, in plain words, from the book (quote the
    source: "Rozman ch. 7: …"). No theory dump.
-2. **2–3 worked examples** — from the book or the student's own games, move by move.
+2. **2–3 worked examples** — from the book or the student's own games, move by move; one from
+   the card's Euwe line where it has one (cover the master's move, guess, compare).
 3. **Practice — 6 to 8 positions, ALL THE SAME THEME**, graded easiest → harder, ideally **2–4
    moves deep** (find it → see the reply → finish it). Not one-move quizzes. Not mixed themes.
    Sources: the card's **Lichess practice** link (official lesson), the student's own games,
    `/api/puzzle/next?angle=<theme>`, or a vetted public study — see `SKILL.md` →
    "How a lesson is built" and `95` §9.
-4. **Debrief** — what the student missed, one-sentence takeaway, log it in `97-progress.md`.
+4. **Teach-back** — one question: the student names the motif / says the idea in their own
+   sentence. If they cannot, the lesson is `review`, not `done` (`97-progress.md`).
+5. **Debrief** — what the student missed, one-sentence takeaway, log it in `97-progress.md` and
+   set the review dates (1 / 3 / 7 / 21 days).
 
 Rejected format: a quiz of five unrelated "find the best move" positions from the
 student's blunders with no idea taught (= exam, not lesson), and single-move puzzles. An
@@ -31,53 +52,90 @@ exam comes at the end.
 | # | Lesson | Source |
 |---|---|---|
 | **Phase 1 — Tactics & patterns** | | |
-| 1 | CCA: checks, captures, attacks — the scan before every move | Rozman ch. 14, ch. 7 |
-| 2 | The fork (incl. family fork; fork with check) | Rozman ch. 7, 14 |
-| 3 | The pin (absolute / relative; piling up) | Rozman ch. 7 |
-| 4 | The skewer | Rozman ch. 7 |
-| 5 | Discovered attack & discovered check | Rozman ch. 7, 14 |
-| 6 | Removing the defender | Rozman ch. 14 |
-| 7 | Deflection & attraction (sacrifices) | Rozman ch. 14 |
-| 8 | Zwischenzug (the in-between move) | Rozman ch. 14 |
-| 9 | The four defences — how to meet a threat | Rozman ch. 7 |
-| 10 | Mating patterns: back-rank, smothered, batteries, mate in 2–3 | Rozman ch. 5 |
+| 1 | CCA: checks, captures, attacks — the scan before every move | Rozman ch. 14, ch. 7; Euwe §19–20, G1, G19 |
+| 2 | The fork (incl. family fork; fork with check) | Rozman ch. 7, 14; Euwe G3 |
+| 3 | The pin (absolute / relative; piling up) | Rozman ch. 7; Euwe G3 |
+| 4 | The skewer | Rozman ch. 7; Euwe G7 |
+| 5 | Discovered attack & discovered check | Rozman ch. 7, 14; Euwe G7 |
+| 6 | Removing the defender | Rozman ch. 14; Euwe G10, G19 |
+| 7 | Deflection & attraction (sacrifices) | Rozman ch. 14; Euwe G19, G24 |
+| 8 | Zwischenzug (the in-between move) | Rozman ch. 14; Euwe G14 |
+| 9 | The four defences — how to meet a threat | Rozman ch. 7; Euwe G1, G6, G17 |
+| 10 | Mating patterns: back-rank, smothered, batteries, mate in 2–3 | Rozman ch. 5; Euwe G1, G2, G16, G24 |
 | **Phase 2 — Endgame foundations** | | |
-| 11 | The three must-know mates: ladder, K+Q, K+R | Rozman ch. 4 |
-| 12 | Draws: stalemate, repetition, insufficient material, 50-move | Rozman ch. 6 |
-| 13 | K+P: the square rule | Rozman ch. 13 |
-| 14 | K+P: opposition | Rozman ch. 13, Capablanca ch. 2 |
-| 15 | The free pawn; one pawn holds two | Capablanca ch. 2 |
-| 16 | Passed pawns, counting & races | Capablanca ch. 2, Rozman ch. 13 |
-| 17 | Rook endings: rook behind the passer, cutting off, Philidor | Rozman ch. 13, Capablanca ch. 2 & 5 |
-| 18 | Bishop vs knight; same- and opposite-coloured bishops | Rozman ch. 13, Capablanca ch. 2 |
+| 11 | The three must-know mates: ladder, K+Q, K+R | Rozman ch. 4; Euwe G1, G4, G24 |
+| 12 | Draws: stalemate, repetition, insufficient material, 50-move | Rozman ch. 6; Euwe G3, G6 |
+| 13 | K+P: the square rule | Rozman ch. 13; Euwe G25 |
+| 14 | K+P: opposition | Rozman ch. 13, Capablanca ch. 2; Euwe G25 |
+| 15 | The free pawn; one pawn holds two | Capablanca ch. 2; Euwe G9 |
+| 16 | Passed pawns, counting & races | Capablanca ch. 2, Rozman ch. 13; Euwe G21, G25 |
+| 17 | Rook endings: rook behind the passer, cutting off, Philidor | Rozman ch. 13, Capablanca ch. 2 & 5; Euwe G25 |
+| 18 | Bishop vs knight; same- and opposite-coloured bishops | Rozman ch. 13, Capablanca ch. 2; Euwe G15, G21 |
 | **Phase 3 — Opening principles** | | |
-| 19 | The three principles: centre → develop → castle → connect rooks | Rozman ch. 2, Capablanca ch. 1 |
-| 20 | Opening don'ts & traps (piece twice, early queen, Scholar's/Fool's, pawn-grabbing) | Rozman ch. 1–2, 12; Capablanca ch. 1 |
-| 21 | Black: same ideas one tempo down; the three opening families | Rozman ch. 3 |
-| 22 | The Italian Game — plans (White) | Rozman ch. 10, Capablanca ch. 6 §32 |
-| 23 | The Caro-Kann — plans (Black) | Rozman ch. 11 |
-| 24 | Building the repertoire: one answer to every first move | Rozman ch. 9–11 |
+| 19 | The three principles: centre → develop → castle → connect rooks | Rozman ch. 2, Capablanca ch. 1; Euwe §16, G8, G10 |
+| 20 | Opening don'ts & traps (piece twice, early queen, Scholar's/Fool's, pawn-grabbing) | Rozman ch. 1–2, 12; Capablanca ch. 1; Euwe G1, G4, G7, G8, G15, G19, G22 |
+| 21 | Black: same ideas one tempo down; the three opening families | Rozman ch. 3; Euwe G7, G13, G14 |
+| 22 | The Italian Game — plans (White) | Rozman ch. 10, Capablanca ch. 6 §32; Euwe G5, G10, G25 |
+| 23 | The Caro-Kann — plans (Black) | Rozman ch. 11; Euwe G6, G21, G22, G23 |
+| 24 | Building the repertoire: one answer to every first move | Rozman ch. 9–11; Euwe §10, G13, G14 |
 | **Phase 4 — Middlegame strategy** | | |
-| 25 | Weakness: what is undefended, holes, outposts | Rozman ch. 8, Capablanca ch. 6 |
-| 26 | Space & mobility | Rozman ch. 8 |
-| 27 | Open / closed positions; bishop vs knight in the middlegame | Rozman ch. 8, 15 |
-| 28 | Pawn structure: islands, isolated, doubled, backward, chains | Rozman ch. 15 |
-| 29 | Good rooks: open file, 7th rank, rook lift; outposts | Rozman ch. 15 |
-| 30 | The trade table — when to trade and when not | Rozman ch. 15 |
-| 31 | Initiative & threats | Capablanca ch. 4 |
-| 32 | Planning: two weaknesses, playing on both wings | Capablanca ch. 5–6 |
+| 25 | Weakness: what is undefended, holes, outposts | Rozman ch. 8, Capablanca ch. 6; Euwe G3, G12, G21 |
+| 26 | Space & mobility | Rozman ch. 8; Euwe G11, G14 |
+| 27 | Open / closed positions; bishop vs knight in the middlegame | Rozman ch. 8, 15; Euwe G15, G21 |
+| 28 | Pawn structure: islands, isolated, doubled, backward, chains | Rozman ch. 15; Euwe G9, G14, G21, G23 |
+| 29 | Good rooks: open file, 7th rank, rook lift; outposts | Rozman ch. 15; Euwe G1, G13, G25 |
+| 30 | The trade table — when to trade and when not | Rozman ch. 15; Euwe G10, G19, G25 |
+| 31 | Initiative & threats | Capablanca ch. 4; Euwe §24–25, G12, G23 |
+| 32 | Planning: two weaknesses, playing on both wings | Capablanca ch. 5–6; Euwe G14, G16, G23 |
 | **Phase 5 — Putting it together** | | |
-| 33 | Conversion: playing when you are ahead | Capablanca ch. 4–5, Rozman ch. 15 |
-| 34 | Defence: meeting threats, the initiative | Rozman ch. 7, Capablanca ch. 4 |
-| 35 | The move-by-move checklist | Rozman ch. 15 (p. 319–325) |
-| 36 | EXAM — five positions from the student's own games | profile + games |
+| 33 | Conversion: playing when you are ahead | Capablanca ch. 4–5, Rozman ch. 15; Euwe G8, G10, G11, G19 |
+| 34 | Defence: meeting threats, the initiative | Rozman ch. 7, Capablanca ch. 4; Euwe G1, G6, G7, G12, G17 |
+| 35 | The move-by-move checklist | Rozman ch. 15 (p. 319–325); Euwe §2–4, §8, G15 |
+| 36 | EXAM — five positions from the student's own games | profile + games; Euwe §10 + error classes |
 
 ---
+
+## The Euwe strand — his 25 model games worked into the course
+
+Euwe's games are not a separate reading list: they are the error laboratory for the lessons.
+Read them the way Euwe tells you to (p. xxix–xxxi): first pass for the moves and the reasons,
+second pass for the variations; **cover the master's move, guess it, then compare** — that is
+the "guess the move" drill (`98` §4). One game a week for 12 weeks covers the twelve core ones;
+the rest are reference.
+
+| Game | Phase | Anchors lessons | Why it earns its place |
+|---|---|---|---|
+| G1 | 1 | L10, L20, L34 | 5...Bxf4! mating pattern tracked from move 5; 7.Bd4! the saving move; 4.g3 leaves holes |
+| G2 | 1 | L10, L20 | Damiano 2...f6 refuted; Qh5+/Qxh8 — the rule broken with proof |
+| G3 | 1 | L2, L20, L25 | holes h3/f3; 21...Nd2+ fork; the "beginner" type |
+| G7 | 1 | L4, L20, L21 | 2.Qh5 queen raid; windmill after 23...Qxg2+; the developing refutation |
+| G10 | 1 | L6, L20, L22, L33, L34 | 3...h6 tempo; 5.c3!; 23.Ng6+!; open lines |
+| G11 | 1 | L19, L33 | Morphy's method — development over material; 21.Nf7# |
+| G13 | 3 | L20–L21, L29 | anti-fianchetto recipe: centre first, 12.h5, 15.Rxh8+! |
+| G15 | 2–3 | L18, L20, L27, L35 | tempo taxonomy; knight vs bad bishop |
+| G19 | 3 | L7, L20, L30, L34 | Bxh7+ conditions; castling into an attack; "pieces count only when active" |
+| G23 | 3–4 | L24, L28, L31–L32 | accumulation of force; 6...f6 rated "mechanical" |
+| G24 | 1 | L7, L10 | 6.Nxf7! drags the king out; open lines |
+| G25 | 2 | L12–L18, L22, L30 | the R+P ending module; Giuoco Piano; simplifying into a lost ending |
+
+Reading schedule by phase: **Phase 1** — the introduction (p. ix–xxxi) and G1, G2, G3, G7, G10,
+G11; **Phase 2** — G25, G15; **Phase 3** — G13, G19, G22, G23; **Phase 4** — G12, G16, G21, G23;
+**Phase 5** — G1, G6, G17 (defence) and G8, G10, G11 (conversion). Every game noted in
+`97-progress.md` under the Euwe strand.
+
+### Euwe's error classes — the diagnostic tag to give every blunder
+
+Euwe's three amateur types (§10, p. xiii) and the catalogue in `11` give the student a simple
+label for their own errors: **(a) aimless** (a move played "in order to be moving"), **(b)
+material over development** (grabbing/chasing at the cost of the army), **(c) tension–diagonal–
+king** (dropping the tension, missing the open line, or the unsafe king). Tag blunders a/b/c in
+review — the class tells the lesson, not the move number.
 
 ## Phase 1 — Tactics & patterns
 
 ### L01 — CCA: checks, captures, attacks
 - **Source** Rozman ch. 14 (p. 252–265), ch. 7 (p. 113–128).
+- **Euwe** Euwe §19–20 — "tactics must take precedence" the moment pieces touch; §24 — the master sums *all* the pressure, the amateur answers only the last threat. G1 (5...Bxf4! hidden in a quiet position) and G19 (8...O-O?? 10.Bxh7+).
 - **Idea** On every move run the same scan on both sides: **C**hecks → **C**aptures → **A**ttacks.
   Forcing moves limit his replies — that is what makes calculation possible.
 - **Teach** "Seeing ≠ attacking": an attack is a piece you could win (undefended, or attacked
@@ -95,6 +153,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L02 — The fork
 - **Source** Rozman ch. 7 (p. 120–123), ch. 14.
+- **Euwe** G3 — 21...Nd2+ forks; before playing a fork ask where the attacked piece goes (§8, p. xii).
 - **Idea** One piece attacks two targets → the opponent saves only one. Strongest as a check or a
   knight fork; "family fork" = king + queen + rook.
 - **Teach** before playing it: where can the attacked piece go; is the second target defended?
@@ -106,6 +165,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L03 — The pin
 - **Source** Rozman ch. 7 (p. 124).
+- **Euwe** G3 — 4...Bb4 pins Nc3 to the king: 5.a3 Bxc3 6.dxc3 leaves doubled c-pawns and holes (p.17).
 - **Idea** An absolute pin (to king) cannot legally move; a relative pin (to Q/R) can, but
   loses material. Pile up on the pinned piece with a pawn/knight/etc.
 - **Teach** a pinned piece is not defending; blocking can pin yourself; how to escape a pin.
@@ -115,6 +175,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L04 — The skewer
 - **Source** Rozman ch. 7.
+- **Euwe** No skewer section — G7's windmill after 23...Qxg2+ shows the same idea: repeated discovered checks that win material (p.62).
 - **Idea** Attack the bigger piece in front; when it moves, take the one behind — usually a
   check with queen or rook on a line.
 - **Practice** 6 skewer puzzles; contrast with the pin ("pin attacks the front piece, skewer
@@ -124,6 +185,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L05 — Discovered attack & discovered check
 - **Source** Rozman ch. 7, ch. 14 (p. 261 — 1.d5+ Milner-Barry).
+- **Euwe** G7 — the windmill is a discovered-check battery; Euwe's rule: open lines favour the side with the attack (p.110).
 - **Idea** mover and the piece behind it each make a threat; a discovered check is the most
   forcing (every reply is a king move).
 - **Practice** 6 positions: the move is not the one that captures — it is the one that moves
@@ -133,6 +195,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L06 — Removing the defender
 - **Source** Rozman ch. 14 (p. 258–259), ch. 5 (p. 92–93 Rxf5 sac).
+- **Euwe** G10 — 23.Ng6+! forces the exchange of Black's best defensive bishop; G19 — 9.e5 drives the defender off f6 (p.216–217).
 - **Idea** the mating/winning square has one guard — attack the guard, deflect it, take it.
 - **Practice** 6 positions; include one from the student's games if found.
 - **Mastered when** after a failed mate the student asks "who defends the square?".
@@ -140,6 +203,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L07 — Deflection & attraction
 - **Source** Rozman ch. 14 (p. 262–264).
+- **Euwe** G19 — the Bxh7+ sacrifice, conditions listed at p.216–217; G24 — 6.Nxf7! drags the king out (p.280).
 - **Idea** give material to drag a defender off the line (deflection) or onto a square
   (attraction) — sacrifice builds the mate.
 - **Practice** 5–6 sacrifice puzzles; always "what is the queen's square after it goes?".
@@ -148,6 +212,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L08 — Zwischenzug
 - **Source** Rozman ch. 14 (p. 259–260).
+- **Euwe** G14 — "step-check" (p.154): improve the queen with checks before anything else — the in-between habit in Euwe's words.
 - **Idea** a forcing in-between move before the expected recapture (check or big threat).
 - **Practice** 5 positions where the obvious recapture is wrong.
 - **Mastered when** the student asks "is there a check/capture first?" before recapturing.
@@ -155,6 +220,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L09 — The four defences
 - **Source** Rozman ch. 7 (p. 119).
+- **Euwe** G1 — 7.Bd4! saves the piece; G6 — 10.c4! makes the b2 flight square; G17 — 16.Rc4! holds; "always look for the one saving move".
 - **Idea** when a piece is attacked: 1 move it (with a threat) → 2 capture the attacker → 3
   protect it → 4 block (best when the blocker attacks).
 - **Teach** a defended piece attacked by a cheaper piece is in trouble; "attacking" an equal
@@ -165,6 +231,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L10 — Mating patterns
 - **Source** Rozman ch. 5 (p. 83–98).
+- **Euwe** G1 — the Q×g3 mating pattern tracked from move 5; G2 — Qh5+/Qxh8; G16 — three mating plans (A/B/C, p.172); G24 — king dragged to f7.
 - **Idea** solo acts (back-rank, queen diagonal, smothered) and two-piece mates (batteries: Q+B,
   Q+R; Q+N converges from two angles). Make **luft** (h3/h6) to avoid back-rank.
 - **Teach** method for mate in 2–3: "if I had two or three moves in a row, where would the
@@ -177,6 +244,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L11 — The three must-know mates
 - **Source** Rozman ch. 4 (p. 68–81).
+- **Euwe** G1 (8...Qxg3#) and G4 (26...Bb2#) are Euwe's finished mating pictures; G24 — 18.Bd6+ and the king cannot get back.
 - **Idea** ladder (two heavy pieces, alternate checking/cutting), K+Q (knight opposition,
   copycat, never check until the last), K+R (own king takes opposition; rook cuts a file).
 - **Practice** play them out vs the computer: 3 games each from random start (Lichess practice:
@@ -186,6 +254,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L12 — Draws
 - **Source** Rozman ch. 6 (p. 100–112).
+- **Euwe** G3 p.26 — resign a dead position and get on with the next game; G6 p.61 — but never resign 1–2 pawns down without counterchances.
 - **Idea** stalemate is the main self-inflicted draw: count the enemy king's moves before any
   capture; check for perpetual before grabbing.
 - **Practice** 4 positions: draw by stalemate/perpetual, 2: win avoiding stalemate.
@@ -194,6 +263,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L13 — K+P: the square rule
 - **Source** Rozman ch. 13 (p. 236–237).
+- **Euwe** G25 — the king off the pawns and the race (p.303–304).
 - **Idea** draw the square from pawn to promotion: the defending king inside it and to move
   catches the pawn.
 - **Practice** 6 races, both colours.
@@ -202,6 +272,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L14 — K+P: opposition
 - **Source** Rozman ch. 13; Capablanca ch. 2 (p. 14–16).
+- **Euwe** G25 — "lose a tempo deliberately" to hand back the zugzwang; "the King must get in front of his Pawns" (p.303–304).
 - **Idea** kings on the same line, even count of squares between → the player to move owns
   the opposition; king in front of the pawn with one square between; rook-pawn corner draw.
 - **Practice** 6 K+P positions win/draw.
@@ -210,12 +281,14 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L15 — The free pawn; one pawn holds two
 - **Source** Capablanca ch. 2 (p. 12–13).
+- **Euwe** G9 — 3.c5 4.b4 5.Qa4+ 6.Qa3: a pawn pushed without support, then tempi spent defending it (p.92–95).
 - **Idea** advance the pawn with no enemy pawn in front; don't let one enemy pawn hold two
   (1.a4? a5! draws); the centre pawn makes the passed pawn when 3+ pawns are opposed.
 - **Practice** 6 small pawn positions.
 
 ### L16 — Passed pawns, counting & races
 - **Source** Capablanca ch. 2 (p. 13–14), Rozman ch. 13 (p. 236–241).
+- **Euwe** G21 — the endgame plan is made before the middlegame ends (p.240–242); G25 — the outside passer drags the king.
 - **Idea** count king-arrival first, then pawn-arrival; the first queen takes the second;
   the outside passer drags the king; two weaknesses cannot both be covered.
 - **Practice** 5–6 counting positions.
@@ -223,6 +296,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L17 — Rook endings
 - **Source** Rozman ch. 13 (p. 245–247), Capablanca ch. 2, 5.
+- **Euwe** G25 — the full R+P lesson: flight square, side checks, losing a tempo, king in front of the pawns (p.303–304).
 - **Idea** cut the king off; rook behind the passer; the forcing rook check before the pawn
   push; Philidor (rook to the 6th, back-rank checks).
 - **Practice** 4 R+P v R positions (win + draw side).
@@ -231,6 +305,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L18 — Bishop vs knight; bishop endings
 - **Source** Rozman ch. 13, Capablanca ch. 2 (p. 16–19).
+- **Euwe** G15 — the knight beats the bad bishop (p.169–170); G21 — the bishop locked by its own pawns, and the strong square (p.240–242).
 - **Idea** opposite-coloured bishops = draw even a pawn down (sac the bishop for the last
   pawn); same-coloured bishops: own pawns on the opposite colour, freeze his, wake the king;
   bishop better with pawns on both wings; knight in a locked block.
@@ -241,6 +316,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L19 — The three principles
 - **Source** Rozman ch. 2; Capablanca ch. 1 (p. 9–10).
+- **Euwe** §16 — rules are defaults, justified by analysis; G8 — a development edge converted to a pawn; G10 — 3...h6 is a lost tempo (p.110).
 - **Idea** Centre → Develop → Castle → connect rooks; golden moves list (e4/d4, Nc3/Nf3,
   Bc4/Bf4, O-O, Qd2, Rad1, Rfe1); king's safety first.
 - **Practice** 4 openings — the student plays the first 8 moves with the principle explained; then
@@ -250,12 +326,14 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L20 — Opening don'ts & traps
 - **Source** Rozman ch. 1–2 (Scholar's/Fool's mate), ch. 12 (Englund / blackburne), Capablanca ch. 1.
+- **Euwe** G1 (4.g3 → holes), G4 (3.Nc3 4.Na4??), G7 (2.Qh5, three queen moves), G8 (Nc3–e2–c1–b3), G15 (2...Qxd5), G19 (8...O-O??), G22 (6.Qg4 7.Qxg7).
 - **Idea** don't move a piece twice before move 8; don't bring the queen out early; no rook
   pawn moves instead of development; don't grab every offered pawn — run CCA first.
 - **Practice** 4 positions: spy the trap before it bites (and see the Scholar's mate refutation).
 
 ### L21 — Black's side
 - **Source** Rozman ch. 3.
+- **Euwe** G7 — meet the premature attack with developing moves that cover the threat; G13/G14 — fianchetto without centre play; G10 — the 3...h6 tempo.
 - **Idea** same three principles one tempo down; three families — traditional (…e5/…d5),
   set-up (…g6/…Bg7/…d6), building-block (…c6+d5, …e6+d5).
 - **Practice** 3 short Black openings to the 8-move point.
@@ -263,6 +341,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L22 — The Italian Game (White opening)
 - **Source** Rozman ch. 10 (p. 152–181), Capablanca ch. 6 §32 (the Ruy bind).
+- **Euwe** G10 — 3...h6 4.d4 exd4 5.c3! (a pawn for two tempi), 23.Ng6+!; G25 — the Giuoco Piano with the king left in the centre; G5 — 3.c3 d5! (Ponziani).
 - **Idea** 1.e4 e5 2.Nf3 Nc6 3.Bc4 — 3...Bc5 the Giuoco Piano: c3, d4, Nbd2, O-O and the
   plan on f4/f5 or d4-d5; the 4.b4 Evans gambit; the king-side space trade-off.
 - **Practice** play 2 short games: Italian main line, one with the Evans.
@@ -270,6 +349,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L23 — The Caro-Kann (Black opening)
 - **Source** Rozman ch. 11 (p. 182–191).
+- **Euwe** No Caro game in Euwe: use the French cousins G6 (3.e5), G21 (bad bishop), G22 (play on two fronts), G23 (6.h4, 6...f6 mechanical) — same building-block structures.
 - **Idea** 1.e4 c6 2.d4 d5 — vs 3.e5 (Advance) play ...c5, ...Nc6 or the ...Bf5 plan; vs
   3.Nc3 dxe4; vs the Exchange, normal development. The common line is the Advance
   Botvinnik-Carls (c3/Nc6/Nf3/Bg4).
@@ -278,6 +358,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L24 — Building the repertoire
 - **Source** Rozman ch. 9–11.
+- **Euwe** §10 — the three amateur types tell you what to offer: a gambit to a materialist, a quiet plan to a tactician; G13/G14 — the anti-fianchetto recipe.
 - **Idea** one first move repeated (e4); one system per opponent's first move — Italian/Evans
   as White, Caro-Kann vs e4, a plan vs d4/Nf3/c4 as Black.
 - **Practice** a one-page repertoire card from the student's own games; then test: 3 openings without help.
@@ -286,24 +367,28 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L25 — Weakness
 - **Source** Rozman ch. 8 (p. 130–134), Capablanca ch. 6 (holes).
+- **Euwe** G3 — the h3/f3 holes after 4.g3; G21 — strong square/outpost and the base of the pawn chain (p.240–242); G12 — 12.Nd5! splits the camp.
 - **Idea** a weakness = piece/square defended 0–1 times; pawns guard only their own colour —
   the hole (f6-type); the square test: defenders, enemy pawns on the opposite colour.
 - **Practice** 5 positions: find the weak square, put a piece there.
 
 ### L26 — Space & mobility
 - **Source** Rozman ch. 8 (p. 136–138).
+- **Euwe** G11 — "advantage in space and time"; G14 — 4...c5 is the wrong way to neutralize the centre (p.143–144).
 - **Idea** space = squares you control in his half; more space = more mobility; trade the
   pieces that hold it, not the pawns; if you lack space trade pieces and push pawn breaks.
 - **Practice** 4 positions: who has more space, what to trade?
 
 ### L27 — Open / closed; bishop vs knight (middlegame)
 - **Source** Rozman ch. 8 (p. 138–139), ch. 15 (p. 285–290).
+- **Euwe** G21 — good bishop vs bad bishop; G15 — the knight beats the bad bishop (p.169–170); G14 — the wrong pawn trade.
 - **Idea** open = open lines = bishops; closed = knights, manoeuvre; outposts (protected,
   no enemy pawn can attack) favour knights; the bishop pair grows as the board clears.
 - **Practice** 5 positions: which piece is better? what to trade?
 
 ### L28 — Pawn structure
 - **Source** Rozman ch. 15 (p. 269–284).
+- **Euwe** G9 — the unsupported pawn; G14 — 4...c5?; G21 — the base of the chain; G23 — 6...f6 rated "mechanical" (35 % equality).
 - **Idea** islands/clusters, majorities (a queenside majority is an endgame plan), isolated
   (good with pieces, bad blockaded), backward (no defender), doubled (not automatically
   weak), chains (c3-d4-e5), blockades, pawn breaks (…c5, …f6 vs the Caro Advance).
@@ -311,12 +396,14 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L29 — Good rooks & outposts
 - **Source** Rozman ch. 15 (p. 292–303).
+- **Euwe** G13 — 15.Rxh8+!; G25 — rook activity and side checks; G1 — grabbing with 7.Bxh8?? lets the mate in (p.16–19).
 - **Idea** rooks come after development; open file (doubling, 7th rank "buzz saw"), rook
   lift, push a pawn to open a file; relative value: a rook that sees nothing isn't a 5-point rook.
 - **Practice** 4 positions: which rook is good, which piece is outpost-able.
 
 ### L30 — The trade table
 - **Source** Rozman ch. 15 (p. 311–313).
+- **Euwe** G19 — "pieces count only when they are active" (p.222); G25 — simplifying into a lost ending (p.291); G10 — force off his good piece.
 - **Idea** trade when ahead in material (simplify — but not below the bare mating force),
   when it gains structure/a weakness/king exposure, or to remove attackers; don't trade when
   behind (fewer pieces = fewer chances) or when it ends your own attack; keep the tension.
@@ -324,6 +411,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L31 — Initiative & threats
 - **Source** Capablanca ch. 4 (p. 25–26).
+- **Euwe** §24–25 — the sum of all pressure, and whether it can be neutralized; G12 — 12.Nd5!; G23 — accumulation of force on one point.
 - **Idea** the initiative is an advantage; keep it, give it only for material; a held threat
   ties down the defence; attack the king only en masse, never break off; "prove it on one
   wing, then shift to the other".
@@ -331,6 +419,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L32 — Planning: two weaknesses, both wings
 - **Source** Capablanca ch. 5–6.
+- **Euwe** G14 — a series of strategic plans + step-check (p.154); G16 — formulate the mating plan first (p.172); G23 — accumulation of force.
 - **Idea** harass so the opponent must defend the same weak spot with heavy pieces, then create a
   second weakness; "keep freedom of manoeuvre while hampering your opponent".
 - **Practice** 3 positions: propose a plan, play 4 moves against the computer's best defence.
@@ -339,6 +428,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L33 — Conversion (playing when ahead)
 - **Source** Capablanca ch. 4–5, Rozman ch. 15 trade table. Use when the profile shows
+- **Euwe** G10 — open lines; G11 — Morphy: open the game even at a pawn's cost; G8 — a development edge converted to a pawn; G19 — active pieces.
   conversion of winning positions as a leak.
 - **Idea** when +3: simplify (trade pieces, not pawns), stop counterplay, king safe, no new
   plans; check his only counterplay each move.
@@ -346,6 +436,7 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L34 — Defence
 - **Source** Rozman ch. 7 (four defences), Capablanca ch. 4 (initiative vs waiting).
+- **Euwe** G1 — 7.Bd4!; G6 — 10.c4!; G17 — 16.Rc4!; G7 — 28.Rf3!; G12 — a bishop to e3 neutralizes the whole diagonal.
 - **Idea** "what does his last move threaten?" before every move; take the initiative when
   attacked; a "safe" pawn-up position with a passive attitude loses.
 - **Practice** 4 positions: find the defensive resource (move/capture/protect/block/counter).
@@ -353,12 +444,14 @@ rate spikes right after an opponent blunder, CCA on the reply addresses both.
 
 ### L35 — The move-by-move checklist
 - **Source** Rozman ch. 15 (p. 319–325).
+- **Euwe** §2–4 — treat the game as a whole, not move to move; §8 — always play the best move; §19–20 — tactics first; G15 — the tempo exchange rate.
 - **Idea** 1. What does my opponent want? 2. CCA for me. 3. Evaluate the candidates.
   4. If nothing forces: improve — better square, more space, pressure a loose piece.
 - **Practice** a full 15+10 game with the checklist written out for the first 15 moves.
 
 ### L36 — EXAM
 - **Source** five positions from the student's own games (one per Phase-1 motif: a fork, a
+- **Euwe** Euwe's three error classes (aimless / material over development / tension–diagonal–king) — classify each of the five misses.
   pin/skewer, a back-rank or deflection, a removal-of-defender, a quiet best move).
 - **Pass** ≥ 4/5 correct; review the misses with the lesson they belong to.
 
@@ -381,8 +474,14 @@ homework or as the practice phase of the lesson.
 
 ## Rules of engagement for a lesson chat
 
-- Start by reading `97-progress.md`: find the first lesson not marked done.
-- Teach THAT lesson only. Do not drag in other themes.
+- Start by reading `97-progress.md`: find the first lesson not marked done, and the week's row
+  in `98-study-plan.md` (reading + the week's Euwe game).
+- Open with the two review-queue positions (3–5 min), then teach THAT lesson only. Do not drag
+  in other themes.
+- Every lesson cites its `**Source**` (Rozman/Capablanca) and `**Euwe**` line; the worked
+  examples include one from Euwe (guess the move before revealing it).
 - Engine-check every line before showing it (Stockfish depth 14–20).
+- End with the teach-back question, then fill the `97-progress.md` row (date + verdict + one
+  line on what went wrong), set the review-queue dates (1 / 3 / 7 / 21 days), and mark the
+  Euwe game if it was done.
 - If the student asks a side question, answer it, then return to the lesson.
-- End by appending a row to `97-progress.md` (date + verdict + 1 line on what went wrong).

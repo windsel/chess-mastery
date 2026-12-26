@@ -124,6 +124,12 @@ before/after at depth 12–16, reply in chat (optionally also `chat`), `move`, t
 
 ## 5. Mining exercise positions from the student's own games
 
+**Rule (Dec 2026): these are never the lesson.** A position from the student's games may only
+be the last one or two reps of a themed set whose concept was taught first (`98` §8). "Find
+the best move here — you blundered in this game" teaches nothing; a themed set of 6–8
+positions does. Use the selection rules below to supply those spare reps, not to build a
+quiz.
+
 From `analysis/deep*/<uuid>.json` (+ PGN replay to get the FEN): per ply there are
 `is_me`, `label`, `loss`, `cp_before`, `best` (SAN), `phase`, `clk`.
 
@@ -139,13 +145,14 @@ From `analysis/deep*/<uuid>.json` (+ PGN replay to get the FEN): per ply there a
 
 ## 6. Lesson design (see also 96/97)
 
-- **The lesson plan is `96-curriculum.md`** (36 lessons, 5 phases, from all three learning
-  books — Rozman + Capablanca + Euwe) with progress in `97-progress.md` and the learning
-  guide in `98-study-plan.md` (no timeline); a lesson chat picks ONE lesson from there.
-- Lesson shape: warm-up (2 positions from the review queue) → concept (3–5 min) → 2–3 worked
-  examples (one from the card's Euwe line, guess-the-move) → 6–8 positions ALL of that one
-  theme (2–4 moves deep, easiest first) → teach-back → debrief + review dates in
-  `97-progress.md`.
+- **The lesson plan is `96-curriculum.md`** (36 lessons, 5 phases, from all eight learning
+  books — Rozman, Capablanca, Euwe + Chernev, Seirawan ×2, Silman, Stean) with progress in
+  `97-progress.md` and the learning guide in `98-study-plan.md` (no timeline); a lesson chat
+  picks ONE lesson from there.
+- Lesson shape: warm-up (2 positions from `deck.py due`) → concept (3–5 min, ask first) →
+  2–3 worked examples (one from the card's Euwe line, guess-the-move) → 6–8 positions ALL of
+  that one theme (2–4 moves deep, easiest first, added to the deck) → teach-back → debrief in
+  `97-progress.md`, the deck sets the review dates.
 - **Preferred delivery for drills: a Lichess study in `gamebook` mode (§7)** — instant
   right/wrong feedback, retry built in, no clocks.
 - Rejected: a quiz of five unrelated "find the best move" positions from blunders, one
@@ -264,8 +271,9 @@ after vetting, and pick by the student's lesson/level, not by what looks nice.
 - Or copy chapters into the student's own study: `study_tools.py import <ownStudy>
   selected.pgn --mode gamebook` — add a comment crediting the author + URL.
 - Always credit: "study by <author>: <url>".
-- If it fails a check, skip it. Fallbacks: a set built from the student's own games, or
-  `/api/puzzle/next?angle=<theme>`.
+- If it fails a check, skip it. Fallbacks: `/api/puzzle/next?angle=<theme>` (themed), or a
+  position from the student's own games as a spare rep at the end of that themed set
+  (`98` §8).
 
 
 ### Official Lichess Practice — interactive lessons to assign directly

@@ -2,13 +2,13 @@
 
 Tracker for the 36-lesson curriculum in `96-curriculum.md`. **No calendar:** the student sets
 the pace (`98` is a guide, not a schedule). One line per lesson. A lesson chat ends by filling
-its row (date + verdict), adding one line under **Session log**, and setting the **review
-queue** dates.
+its row (date + verdict), the lesson record, adding one line under **Session log**; the deck
+(`deck.py`) sets the review dates.
 
 **Status values**: `—` not started · `doing` in progress · `done` · `review` (needs another pass).
 **Where the student is**: first row that is not `done`.
-**If the plan was reshaped for this player (see 96), edit the lesson rows to match** — the
-list below is the default template sequence.
+**The order is the course; the profile tunes the emphasis** (`98` §8): a strong phase gets a
+lighter pass, the flagged habits get more reps — the lesson rows below keep their order.
 
 ## Lessons (36)
 
@@ -51,6 +51,28 @@ list below is the default template sequence.
 | 35 | Checklist | — | | |
 | 36 | EXAM — five positions from the student's games | — | | |
 
+## Lesson record — one row per taught lesson
+
+Filled at the debrief (`98` §3). **Warm-up** = due-queue score (`1/2`). **Practice** =
+positions solved of the set (`5/8`). **Missed ids** = the deck ids that failed (back in the
+queue tomorrow; lesson goes back to `doing`). **Teach-back** = the student's sentence, quoted.
+**Class** = Euwe's a/b/c below.
+
+| Date | Lesson | Warm-up | Practice | Missed ids | Teach-back (their words) | Class | Verdict |
+|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — | — |
+
+## Euwe error classes — running tally
+
+Tag every blunder in a game review and every missed lesson position (`11`, `98` §2 rule 5).
+The class picks the next lesson, so the tally is the diagnosis — not the move number.
+
+| Class | What it is | Count | Points at |
+|---|---|---|---|
+| (a) aimless | a move played "in order to be moving" | 0 | L1, L35 |
+| (b) material over development | grabbing/chasing at the cost of the army | 0 | L6, L7, L19–L20 |
+| (c) tension–diagonal–king | dropping the tension, missing the open line, an unsafe king | 0 | L1, L10, L34 |
+
 ## Phase progress (no dates — just where the student is)
 
 | Phase | Lessons | Status | Note |
@@ -61,14 +83,12 @@ list below is the default template sequence.
 | 4 — strategy | L25–L32 | — | |
 | 5 — putting it together | L33–L36 | — | |
 
-## Review queue — spaced retrieval (open every lesson chat)
+## Review queue — the deck (`references/deck.json`)
 
-A lesson ends by adding one row per position: review after 1 session, ~3 days, ~7 days,
-~21 days (`98` §5). A missed review sends the lesson back to `doing`.
-
-| Lesson | Theme | Last seen | Next due | Interval | Cleared |
-|---|---|---|---|---|---|
-| — | — | — | — | — | — |
+The queue is data, not a table here. Open every lesson chat with
+`python3 scripts/deck.py due` (2 positions) and record each attempt with
+`deck.py result <id> pass|fail`. `deck.py stats` gives the counts, what is due and the
+retention %. A fail sends the lesson back to `doing` (`98` §5).
 
 ## Euwe strand — the core 12 games (guess-the-move)
 
@@ -109,6 +129,7 @@ Games from `references/games/logical-chess-33-games.pgn` (`Logical Chess #01` �
 | Metric | Baseline | Latest check (date + value) | What better looks like |
 |---|---|---|---|
 | Lessons done | — | | 36/36, L36 exam ≥ 4/5 |
+| Deck retention | — | | ≥ 80 % |
 | Blunders / game | — | | |
 | Accuracy | — | | |
 | After opponent blunder | — | | |

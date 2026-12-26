@@ -1,11 +1,13 @@
 # 96 — Curriculum template (Rozman + Capablanca + Euwe)
 
-**This is a template, not a fixed course.** The 36-lesson ladder below is written for a
-roughly 800–1300 player. After profiling, reshape it for the player: skip what is already
-solid, reorder so the biggest leak comes first, add or replace lessons for their level
-(a 1600+ player needs harder books and positions; a 900 player spends longer in phases 1-2).
-Save the player's final sequence in `97-progress.md`. The study rhythm that carries the
-course is `98-study-plan.md`.
+**This is a template for one player's course.** The 36-lesson ladder below is written for a
+roughly 800–1300 player. The order is the course: fundamentals first, tactics before
+strategy, each phase building on the last. After profiling, tune **emphasis, not the spine**
+(`98` §8): a phase the player is already strong in gets a lighter pass (short practice sets,
+still with the teach-back and a retrieval later); the lessons behind the player's recurring
+errors get more reps (bigger practice sets, more deck entries). For a much stronger player
+the books themselves change (see `99-library-gaps.md`), but a developing player does not skip
+the method. The study rhythm that carries the course is `98-study-plan.md` — no timeline.
 
 One chat = one lesson. Read `93-player-profile.md` (the player's numbers, if built),
 `90-teaching-playbook.md` (how to teach), this file (the lesson), the book references it
@@ -43,22 +45,34 @@ The Euwe strand below is how Euwe's games are worked into the course.
 
 ## The lesson format
 
-0. **Warm-up — retrieval, 2 positions (3–5 min)** — the review queue in `97-progress.md`:
-   one from the last lesson, one from 3+ weeks back. No teaching yet; the student solves, you
-   correct. This is the spaced-retrieval slot (`98-study-plan.md` §5).
+0. **Warm-up — retrieval, 2 positions (3–5 min)** — from the deck (`scripts/deck.py due`):
+   one from the last lesson, one older. No teaching yet; the student solves, you correct,
+   write `deck.py result <id> pass|fail`. This is the spaced-retrieval slot (`98` §5).
 1. **Concept first** — 3–5 min of reading: ONE idea, in plain words, from the book (quote the
    source: "Rozman ch. 7: …"). No theory dump.
 2. **2–3 worked examples** — from the book or the student's own games, move by move; one from
    the card's Euwe line where it has one (cover the master's move, guess, compare).
 3. **Practice — 6 to 8 positions, ALL THE SAME THEME**, graded easiest → harder, ideally **2–4
    moves deep** (find it → see the reply → finish it). Not one-move quizzes. Not mixed themes.
-   Sources: the card's **Lichess practice** link (official lesson), the student's own games,
-   `/api/puzzle/next?angle=<theme>`, or a vetted public study — see `SKILL.md` →
-   "How a lesson is built" and `95` §9.
+   Sources: the card's **Lichess practice** link (official lesson), the themed puzzle API
+   (`/api/puzzle/next?angle=<theme>`), the book's exercises, or a vetted public study — see
+   `SKILL.md` → "How a lesson is built" and `95` §9. **Every position goes into the deck**
+   (`deck.py add`: FEN, solution line, motif, source) so the same theme returns as review.
+   Immediate right/wrong feedback; a miss drops to an easier position of the same theme and a
+   retry. A position from the student's own games is allowed only as the last one or two reps
+   of the *same themed set* — never the lesson itself, never a mixed "your blunders" quiz.
 4. **Teach-back** — one question: the student names the motif / says the idea in their own
    sentence. If they cannot, the lesson is `review`, not `done` (`97-progress.md`).
-5. **Debrief** — what the student missed, one-sentence takeaway, log it in `97-progress.md` and
-   set the review dates (1 / 3 / 7 / 21 days).
+5. **Debrief** — what the student missed, one-sentence takeaway, log it in `97-progress.md`
+   (warm-up score, practice score, missed deck ids, teach-back words, Euwe class) and the
+   deck sets the review dates (1 / 3 / 7 / 21 days).
+
+**Ask before you tell — at every step, not just puzzles.** Before an idea is explained or an
+answer revealed, ask ONE question and let the student commit: "what forcing moves do you
+see?", "what does the last move threaten?", "what are your two candidates?", "what does this
+move do?" Then correct — never answer your own question. It is Euwe's cover-the-move drill
+applied to the whole lesson: the student remembers what they worked out themselves, and the
+teacher hears which step broke instead of only a wrong move.
 
 Rejected format: a quiz of five unrelated "find the best move" positions from the
 student's blunders with no idea taught (= exam, not lesson), and single-move puzzles. An
@@ -531,14 +545,14 @@ homework or as the practice phase of the lesson.
 
 ## Rules of engagement for a lesson chat
 
-- Start by reading `97-progress.md`: find the first lesson not marked done, and the week's row
-  in `98-study-plan.md` (reading + the week's Euwe game).
-- Open with the two review-queue positions (3–5 min), then teach THAT lesson only. Do not drag
-  in other themes.
+- Start by reading `97-progress.md`: find the first lesson not marked done, and the phase's
+  reading in `98-study-plan.md` §6 (plus the next Euwe game).
+- Open with two positions from `scripts/deck.py due` (3–5 min; record `deck.py result`), then
+  teach THAT lesson only. Do not drag in other themes.
 - Every lesson cites its `**Source**` (Rozman/Capablanca) and `**Euwe**` line; the worked
   examples include one from Euwe (guess the move before revealing it).
 - Engine-check every line before showing it (Stockfish depth 14–20).
-- End with the teach-back question, then fill the `97-progress.md` row (date + verdict + one
-  line on what went wrong), set the review-queue dates (1 / 3 / 7 / 21 days), and mark the
-  Euwe game if it was done.
+- End with the teach-back question, then fill the lesson record in `97-progress.md` (warm-up
+  and practice scores, missed deck ids, teach-back words, Euwe class, verdict); the deck sets
+  the review dates (1 / 3 / 7 / 21 days); mark the Euwe game if it was done.
 - If the student asks a side question, answer it, then return to the lesson.

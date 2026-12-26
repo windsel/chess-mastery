@@ -1,7 +1,7 @@
 ---
 name: chess-mastery
 description: "Teach chess from books with Stockfish: profile, lessons."
-version: 0.2.0
+version: 0.6.0
 author: Hermes Agent
 license: MIT
 metadata:
@@ -20,7 +20,8 @@ Nezhmetdinov, Fischer) — with **Stockfish** checking the places where old theo
   from engine analysis of your whole archive
 - builds your lesson plan from those books — **every learning book appears in the lessons**
   (each card cites `Source`, `Euwe`, `More`) — adapted to your level from the profile (a
-  36-lesson starter template is included; it gets reshaped per player), with a learning guide
+  36-lesson starter template is included; its order is fixed and the profile tunes the
+  emphasis), with a learning guide
   in `98` (no timeline — the student sets the pace)
 - teaches live: interactive Lichess study lessons (gamebook) and real games against the
   coach through the Lichess Bot API.
@@ -44,6 +45,10 @@ audit of what is missing and what to buy next.
 - **Stockfish** — install Stockfish (17–19) e.g. at `~/.local/bin/stockfish`; set
   `STOCKFISH=/path/to/stockfish` (scripts fall back to `stockfish` on PATH).
 - **python-chess 2.x** — `pip install chess` with the python you will run scripts with.
+- **Position deck / review queue** — `references/deck.json`, driven by `scripts/deck.py`
+  (`due` · `result` · `add` · `import-puzzles` · `list` · `stats`; intervals 1/3/7/21/45/90
+  days). Every lesson's practice positions live here and come back as warm-up on their due
+  date — open every lesson chat with `deck.py due`.
 - **Working folder** `~/.hermes/chess/` (override with `CHESS_HOME`):
   `data/games-YYYY-MM.json`, `analysis/` (pipeline output), `lessons/` (PGN builders),
   `lichess_token.txt` (chmod 600, optional — for live play and studies).
@@ -52,7 +57,8 @@ audit of what is missing and what to buy next.
 - **Self-contained — no book files are shipped or needed.** The `references/NN-*.md` files are
   the distilled content (rules, quotes with page refs, model games, drills, caveats): every
   lesson card and procedure reads from them, not from a PDF. Practice positions come from
-  Lichess Practice / puzzles / studies or the student's own games. A page ref points at the
+  Lichess Practice / puzzles / studies, or a spare rep from the student's own games at the
+  end of a themed set (`98` §8). A page ref points at the
   printed book if the user owns one; nothing breaks without it.
 - **Books are the teacher's material** — the student is never assigned reading (they may read
   a book if they want to). If a user does own a PDF, `scripts/book_text.py <pdf> <out> [--ocr]`
@@ -80,8 +86,9 @@ audit of what is missing and what to buy next.
 
 ## How a lesson is built (the full recipe)
 
-0. **Warm-up (retrieval, 3–5 min)** — two positions from the review queue in `97-progress.md`
-   (last lesson + one from 3+ weeks back). The student solves, you correct.
+0. **Warm-up (retrieval, 3–5 min)** — two positions from `scripts/deck.py due` (one from the
+   last lesson, one older). The student solves, you correct, write `deck.py result <id>
+   pass|fail` — no teaching yet.
 1. **Pick the lesson** — read `97-progress.md`, take the first lesson not marked `done`;
    load its card in `96-curriculum.md`, every reference the card cites (`Source`, `Euwe`,
    `More`), the phase's reading in `98-study-plan.md` §6, and the player profile
@@ -94,22 +101,37 @@ audit of what is missing and what to buy next.
      (lichess.org/practice). Official interactive lesson: safe, no vetting needed, just
      match the level (skip the basic chapters for a strong player). First choice when the
      card has one.
-   - **The student's own games** — mine positions where the motif appeared (`95` §5).
    - **Lichess puzzle API** — `GET /api/puzzle/next?angle=<theme>&difficulty=easier`
-     (themes: `fork`, `pin`, `skewer`, `discoveredAttack`, `mateIn2`, …; dedupe by id).
+     (themes: `fork`, `pin`, `skewer`, `discoveredAttack`, `mateIn2`, …; dedupe by id) —
+     themed, graded, instant feedback; the main supply when the card has no official lesson.
    - **Public studies** — `web_search("site:lichess.org/study <theme>")` →
      `study_tools.py fetch <id>` → `python3 scripts/verify_study.py <id> --depth 14` →
      read it for level, language and size (`95` §9). Never assign an unvetted study.
    - **Build a gamebook study** — chosen positions → PGN → `study_tools.py create` +
      `import <id> file.pgn --mode gamebook` (instant right/wrong feedback, no clock).
+   - **The student's own games** — only as the last one or two reps of the same themed set
+     (`95` §5); never the lesson itself and never a mixed "your blunders" quiz.
+   - **Every position goes into the deck** (`deck.py add`: FEN, solution line, motif,
+     source) so the theme returns at 1/3/7/21 days (`98` §8).
 4. **Teach-back** — one question: the student names the motif / says the idea in their own
    sentence. If they cannot, the lesson stays `doing`/`review` (not `done`).
-5. **Debrief** — what was missed, one takeaway; log it in `97-progress.md` (status, date,
-   one line in the session log) and add the review-queue rows (1 / 3 / 7 / 21 days).
+5. **Debrief** — what was missed, one takeaway; log it in `97-progress.md` (lesson record:
+   warm-up score, practice score, missed deck ids, teach-back words, Euwe class; plus a line
+   in the session log) and the deck sets the review dates (1 / 3 / 7 / 21 days).
 6. **Homework** — the practice link or the study URL (credit the author) so the student can
    redo it between chats.
 
-Never mix themes; never a one-move quiz with no concept; never a numbered "fix list".
+Never mix themes; never a one-move quiz with no concept; never a numbered "fix list"; never a
+lesson built out of the student's own blunders (`98` §8). Offer the between-session kit once
+(`98` §3); if the student declines, drop it.
+
+**Ask before you tell — at every step, not just puzzles.** Before an idea is explained or an
+answer revealed, ask ONE question and let the student commit: "what forcing moves do you
+see?", "what does the last move threaten?", "what are your two candidates?", "what does this
+move do?" Then correct — never answer your own question. It is Euwe's cover-the-move drill
+applied to the whole lesson: the student remembers what they worked out themselves, and the
+teacher hears which step broke (missed the check? didn't see the bishop?) instead of only a
+wrong move.
 
 ## How to Run
 
@@ -131,6 +153,11 @@ python3 <skill_dir>/scripts/lichess_bridge.py stream <gameId> --after 0
 # studies (gamebook interactive lessons) — token with study:write
 python3 <skill_dir>/scripts/study_tools.py create "Chess Class 1 — the fork"
 python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode gamebook
+
+# position deck: the review queue is this file (python with python-chess)
+python3 <skill_dir>/scripts/deck.py due              # warm-up positions due today
+python3 <skill_dir>/scripts/deck.py result <id> pass|fail
+python3 <skill_dir>/scripts/deck.py stats            # counts, due, retention %
 ```
 
 ## Quick Reference — reference files (load only what the question needs)
@@ -148,12 +175,13 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
 - `references/93-player-profile.md` — the player profile template to fill from the pipeline (run the pipeline, then fill every `<...>`).
 - `references/94-rapid-analysis-pipeline.md` — the batch profiling pipeline (screen → select → deep → aggregate), engine parallelism settings, selection rules, python-chess / mate-score pitfalls.
 - `references/95-live-classroom.md` — live teaching infra: Lichess bot account + `lichess_bridge.py` (stream · move · chat · challenges, 20 s challenge-expiry trap, auto-accept watcher), the watcher→analysis→reply loop, Lichess **study gamebook** interactive lessons via API (`study:write`, `study_tools.py`), study quirks, public-study search + vetting (`scripts/verify_study.py`), mining positions from games.
-- `references/96-curriculum.md` — a 36-lesson curriculum **template** from **all 8 learning books** (5 phases: tactics, endgames, opening principles, middlegame strategy, putting it together), written for ~800–1300 players and to be reshaped per profile; each lesson card has a `**Source**` line (Rozman/Capablanca), an `**Euwe**` line (game G1–G25 or section) and a `**More**` line (the five added books: `14`–`18`), the one idea, pitfalls, practice brief, mastery test; plus the Euwe model-game strand (core 12), the Chernev strand (PGNs in `references/games/`) and Euwe's error classes.
-- `references/97-progress.md` — the course tracker template (no calendar): 36 lessons, phase progress, the review queue (spaced retrieval), the Euwe 12-game strand + Chernev strand (games in `references/games/`), benchmarks (checked when the student asks), progress notes + session log.
+- `references/96-curriculum.md` — a 36-lesson curriculum **template** from **all 8 learning books** (5 phases: tactics, endgames, opening principles, middlegame strategy, putting it together), written for ~800–1300 players; the order is the course and the profile tunes the emphasis; each lesson card has a `**Source**` line (Rozman/Capablanca), an `**Euwe**` line (game G1–G25 or section) and a `**More**` line (the five added books: `14`–`18`), the one idea, pitfalls, practice brief, mastery test; plus the Euwe model-game strand (core 12), the Chernev strand (PGNs in `references/games/`) and Euwe's error classes.
+- `references/97-progress.md` — the course tracker template (no calendar): 36 lessons, phase progress, the lesson record and Euwe error-class tally (the review queue is the deck), the Euwe 12-game strand + Chernev strand (games in `references/games/`), benchmarks (checked when the student asks), progress notes + session log.
 - `references/98-study-plan.md` — **the learning guide, not a schedule**: what improvement looks like, the six learning rules (one idea per lesson, retrieval warm-up, spacing, guess-before-told, error classes, teach-back), the lesson loop, how the teacher uses each book (the student is never assigned reading), the 1/3/7/21 retrieval rhythm, what to load per phase, how to check progress when asked, play rules (15+10, checklist, 10-second reset), and an optional pacing note used only if the student asks.
 - `references/99-library-gaps.md` — library audit + shopping list: what the 18 books cover, the remaining instruction gaps, Priority A/B/C books with levels and where each plugs into the lessons, what to skip now, file-naming for new PDFs, sources.
 - `references/92-glossary.md` — chess terms used across the references. → explaining a word.
 - `references/91-engine-checks.md` — Stockfish opening-verdict table, `(verify: engine)` convention, recipe to test any claim. → checking old theory.
+- `references/deck.json` + `scripts/deck.py` — the position deck and the review queue (every lesson's practice positions; `due` opens the chat, `result` writes back). → warm-ups, retrieval, `stats`.
 
 ### Attacking play
 - `references/08-tal-attack.md` — Tal & Damsky, *Attack with Mikhail Tal*: 9 "symptoms" (king in centre, breakthrough, assault ratio, trajectories, lines, outposts, defenders, royal court, fortress walls) + 36 exercises. → how to attack.
@@ -182,10 +210,15 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
    moments → tie each to a concept → one drill to finish.
 4. **Lesson chats.** One chat = ONE lesson from `96-curriculum.md`. Open `97-progress.md` to
    find the first not-`done` lesson, load that lesson's source references (Rozman/Capablanca +
-   Euwe) and the week's row in `98-study-plan.md`, then teach: warm-up (2 review-queue
-   positions) → concept (3–5 min) → 2–3 worked examples (one from the Euwe line) → 6–8
-   practice positions of that single theme (2–4 moves deep) → teach-back → debrief logged back
-   in `97-progress.md` with review dates.
+   Euwe, and the `More` lines) and the phase's reading in `98-study-plan.md` §6, then teach:
+   warm-up (2 positions from `scripts/deck.py due`; record `deck.py result`) → concept (3–5
+   min; ask first) → 2–3 worked examples (one from the Euwe line; the student guesses first)
+   → 6–8 practice positions of that single theme (2–4 moves deep), every one added to the
+   deck → teach-back → debrief logged in `97-progress.md` (lesson record) with the deck
+   setting the review dates. Ask before you tell at every step. Never mix themes, never a
+   one-move quiz with no concept, never a numbered "fix list", never a lesson built out of
+   the student's own blunders (`98` §8). Offer the between-session kit once (`98` §3); if the
+   student declines, drop it.
 5. **Profile rebuild / whole-archive analysis.** Follow `94-rapid-analysis-pipeline.md`:
    screen all games at low depth → pick the most instructive slice by rule (not most
    recent) → deep pass at **depth 20–22** with many 1-thread engines → aggregate → write /
@@ -203,7 +236,8 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
    note in chat → reply move → next watcher. For drills prefer a Lichess study in
    **gamebook** mode (interactive lessons: instant right/wrong feedback, no clocks).
 8. **Study guidance / pacing (no timeline).** Load `98-study-plan.md` + `97-progress.md`. Say
-   which lesson is next, what the phase's references are and what the review queue holds.
+   which lesson is next, what the phase's references are and what the deck holds due
+   (`deck.py due`).
    **Never impose a calendar, a week count, a deadline or a scheduled checkpoint** — the
    student sets the pace; a gap costs nothing. Only if the student asks for a plan: offer a
    rhythm as a suggestion ("2–3 sessions a week, 45–60 min, one 15+10 game + review") and say
@@ -242,8 +276,20 @@ python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode ga
   `Euwe` and `More` lines to load (say so when a book has no material for that theme).
 - **Euwe's OCR is two-page spreads** — page pairs repeat (Games 19–20, 25 region) and some move
   numbers are off by 10. Quote moves from the algebraic score in `11`, never the OCR.
-- **The review queue is not optional** — no lesson is `done` without the teach-back and a
-  later retrieval (`98` §5).
+- **The review queue is not optional — and it is the deck, not prose.** No lesson is `done`
+  without the teach-back and a later retrieval (`98` §5). Positions live in
+  `references/deck.json`; `scripts/deck.py due` opens every lesson chat, `result` writes the
+  outcome back (1/3/7/21/45/90 days). A prose queue or an empty table means the spacing
+  cannot run.
+- **Never build a lesson or a quiz out of the student's own blunders.** Lessons are
+  fundamentals on ONE theme with themed repetition; a position from their games is at most
+  the last one or two reps of that same themed set (`98` §8). Correcting one old move teaches
+  no pattern.
+- **Offer the between-session kit once.** If the student declines, drop it and do not raise
+  it again (`98` §3).
+- **Ask before you tell — never answer your own question.** Concept, example and practice
+  each open with one question and the student's answer before anything is revealed (`98` §2
+  rule 4, `96` lesson format). Telling first turns the lesson back into a lecture.
 - **Do not widen the reading list mid-block** — `99` is for between blocks.
 
 ## Verification
@@ -254,6 +300,8 @@ python3 <skill_dir>/scripts/analyze_game.py --games <file.json> --last --depth 1
 # reference index ↔ files must reconcile (empty diff prints INDEX_OK)
 diff <(grep -o 'references/[0-9][0-9]-[0-9a-z-]*\.md' <skill_dir>/SKILL.md | sort -u) \
      <(ls <skill_dir>/references/*.md | sed 's|.*/||; s|^|references/|' | sort) && echo INDEX_OK
+# deck: parses, due queue works, stats print
+python3 <skill_dir>/scripts/deck.py stats
 ```
 Both engine commands return output; `skill_view(name="chess-mastery")` lists every
 `references/` file above.

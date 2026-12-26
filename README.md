@@ -17,19 +17,22 @@ and the two model-game strands — Euwe's 25 games and Chernev's 33 — ship as 
   by phase, your real openings, conversion rate, blunder patterns, time usage.
 - **One lesson per chat** — a two-position retrieval warm-up, concept first, worked
   examples (one from Euwe's model games, guess-the-move), then 6–8 positions of the same
-  theme (2–4 moves deep), a teach-back and a debrief. Progress is tracked in the skill. The
-  lesson plan is built from your profile, so a 900 player and a 1600 player don't get the
-  same lessons.
+  theme (2–4 moves deep), a teach-back and a debrief. Progress is tracked in the skill. Every
+  practice position goes into a deck (`deck.py`) and comes back as a retrieval warm-up at
+  1/3/7/21 days. The course is the same fundamentals sequence for everyone — the profile
+  changes the emphasis and the pace, not the spine, and a lesson is never a quiz of your own
+  blunders.
 - **A learning guide, not a timetable** — `98-study-plan.md` is how the teaching works: the
   lesson loop (retrieval warm-up → concept → examples → practice → teach-back), spaced review
-  (1/3/7/21 days), how the teacher uses each book, what to check when the student asks how
-  they are doing, and the play rules. **No timeline, no deadlines** — a pace is offered only if
-  the student asks for one.
+  (1/3/7/21/45/90 days, a real position deck with `deck.py due` / `result` / `stats`), how the
+  teacher uses each book, what to check when the student asks how they are doing, and the
+  play rules. **No timeline, no deadlines** — a pace is offered only if the student asks for
+  one.
 - **Library audit** — `99-library-gaps.md` says what the 18 books cover, which instruction
   books are still missing for a ~1100–1300 club player and in what order to buy them.
 - **Practice + studies** — every lesson comes with an official Lichess Practice link where
-  one exists, or 6–8 positions built from your games, themed Lichess puzzles or vetted
-  public studies; interactive gamebook studies can be built on the spot.
+  one exists, or 6–8 themed Lichess puzzles or vetted public studies; interactive gamebook
+  studies can be built on the spot.
 - **Live classroom** — you play on a real Lichess board (bot API), Hermes replies and
   comments on your moves, or gives you interactive Lichess study lessons (gamebook mode).
 - **Book knowledge** — digests of 18 books (Rozman, Capablanca, Euwe, Chernev, Seirawan ×2,
@@ -76,8 +79,10 @@ chess-mastery/
     97-progress.md              progress tracker template (lessons, review queue, strands, benchmarks)
     98-study-plan.md            the learning guide template (loop, retrieval, no timeline)
     99-library-gaps.md          what the library covers, what's missing, what to buy next
+    deck.json                   the position deck / review queue (starts empty)
   scripts/
     analyze_game.py             single-game review (accuracy + ranked blunders)
+    deck.py                     spaced-repetition deck CLI (add/import-puzzles/due/result/list/stats)
     lichess_bridge.py           Lichess bot CLI (whoami/upgrade/challenge/events/stream/move/chat)
     study_tools.py              Lichess study CLI (create/import/export/chapters)
     book_text.py                optional: extract a book PDF you own to text (text layer or OCR)

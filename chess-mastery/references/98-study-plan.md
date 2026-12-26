@@ -26,14 +26,18 @@ teaching is front-loaded on that leak — the rest of the course is paced evenly
 ## 2. The learning rules this guide is built on
 
 1. **One idea per lesson.** The student leaves with one sentence they can say back.
-2. **Retrieval beats rereading.** Every lesson opens with two positions from earlier lessons
-   (the review queue in `97-progress.md`), before any teaching. That is the testing effect:
-   you remember what you pull out, not what you read.
+2. **Retrieval beats rereading.** Every lesson opens with two positions from the deck's due
+   queue (`deck.py due`), before any teaching. That is the testing effect: you remember what
+   you pull out, not what you read.
 3. **Spacing.** Each lesson is retrieved again on a 1 / 3 / 7 / 21-day rhythm (after the
    lesson, a few days later, a week later, three weeks later). It is a memory rule, not a
    deadline: a missed review simply goes back in the queue.
-4. **Guess before you are told.** Euwe's own drill (p. xxxi): cover the master's move, say
-   what you would play, then compare. Same in puzzles: commit to a move before revealing.
+4. **Guess before you are told — at every step, not just puzzles.** Euwe's own drill
+   (p. xxxi): cover the master's move, say what you would play, then compare. Same for the
+   concept ("what forcing moves do you see?"), the examples ("what does this move do?") and
+   the puzzles: the student commits an answer before anything is revealed; the teacher never
+   answers their own question. They remember what they worked out, and the teacher hears
+   which step broke.
 5. **Errors get classified, not scolded.** Euwe's classes — (a) aimless, (b) material over
    development, (c) tension–diagonal–king — tell us the next lesson (`96`, `11`).
 6. **Mastery = teach-back + a clean retrieval later**, not pages read or puzzles solved.
@@ -41,19 +45,31 @@ teaching is front-loaded on that leak — the rest of the course is paced evenly
 
 ## 3. The lesson loop (teacher side)
 
-0. **Warm-up** — two positions from the review queue (3–5 min). Student solves, teacher
-   corrects. No teaching yet.
-1. **Concept** — one idea from the card's cited book (3–5 min), in plain words.
+0. **Warm-up** — two positions from the deck's due queue (`scripts/deck.py due`, 3–5 min).
+   Student solves, teacher corrects, writes `deck.py result <id> pass|fail`. No teaching yet.
+1. **Concept** — one idea from the card's cited book (3–5 min), in plain words. Open with a
+   question about the position before naming the idea ("what forcing moves do you see?").
 2. **Examples** — 2–3 worked examples, one from the card's Euwe line (guess-the-move; games in
-   `references/games/euwe-master-vs-amateur.pgn`).
-3. **Practice** — 6–8 positions, ONE theme, 2–4 moves deep, easiest first.
+   `references/games/euwe-master-vs-amateur.pgn`). Ask before showing a move ("what would you
+   play? what does this move do?"); the student commits, then you compare.
+3. **Practice** — 6–8 positions, ONE theme, 2–4 moves deep, easiest first. Every position goes
+   into the deck (`deck.py add`: FEN, solution line, motif, source) so it comes back as
+   review. Immediate right/wrong feedback; if the student misses, drop to an easier position
+   of the same theme and retry — that repetition is what builds the pattern.
 4. **Teach-back** — "say the idea in your own words / name the motif" (one question).
-5. **Debrief** — what was missed, one-sentence takeaway, log in `97-progress.md`, set the
-   review dates.
+5. **Debrief** — what was missed, one-sentence takeaway, log in `97-progress.md` (warm-up
+   score, practice score, missed ids, teach-back words, Euwe class), set the review dates.
 
-After the lesson the teacher mines the student's next games for the same motif: when it shows
-up, ask for it before giving the answer. That is the loop closing — teach, see it in play,
-retrieve it.
+After the lesson the teacher looks at the student's next games for the same motif: when it
+shows up, ask for it before giving the answer, and add that position to the deck as one more
+rep of the theme. That is the loop closing — teach, see it in play, retrieve it.
+
+**The between-session kit — offer only.** A one-page routine the student can run without the
+teacher: (1) before every move — CCA, what does his last move threaten, 2–3 candidates,
+verify the line; (2) after every rated game (5 min) — find the turning point, name Euwe's
+class, write the rule in one sentence; (3) off days — 10–15 puzzles of the current theme,
+name the motif after every miss; (4) practice games at 15+10. Offer it once at the end of a
+lesson. If the student accepts, fine; if not, drop it and do not raise it again.
 
 ## 4. How the teacher uses each book — the student is never assigned reading
 
@@ -122,19 +138,31 @@ learning research — retrieval practice and spacing beat rereading.)
 
 ## 5. Retrieval and the review queue
 
-Every lesson ends by scheduling its review. The review queue lives in `97-progress.md`; a
-lesson chat opens with two positions from it (3–5 min).
+The queue is not prose — it is the deck at `references/deck.json`, driven by
+`scripts/deck.py`:
+
+```bash
+deck.py due [--count N]           # positions due today, oldest first (the warm-up)
+deck.py result <id> pass|fail     # record an attempt; sets the next due date
+deck.py list --lesson 2           # what the deck holds for a lesson
+deck.py stats                     # counts, due today, retention %, most-missed
+```
 
 | Review | When | What |
 |---|---|---|
-| 1st | next session | one position from the lesson |
-| 2nd | ~3 days later | one position |
-| 3rd | ~7 days later | one position |
-| 4th | ~21 days later | one position, mixed with another theme |
+| 1st | next session (1 day) | one position from the lesson |
+| 2nd | 3 days later | one position |
+| 3rd | 7 days later | one position |
+| 4th | 21 days later | one position, mixed with another theme |
+| 5th–6th | 45, then 90 days | the same |
 
-If the student misses a review position, the lesson goes back to `doing` (not `done`) and
-returns to the queue. A lesson whose review is never missed after four retrievals retires
-from the queue.
+A pass moves the position to the next interval. A fail puts it back tomorrow, resets the
+chain and counts a lapse — and the lesson goes back to `doing` (not `done`). A position that
+is never missed after 90 days retires (it stays in the deck, no longer due). A lesson chat
+opens with the due queue; if nothing is due, pick one deck position at random.
+
+A position from the student's own games enters the deck only as one more rep of the theme it
+belongs to — see §8.
 
 ## 6. What the teacher loads for each phase (the student is not given reading)
 
@@ -157,16 +185,34 @@ No calendar: this says what the *teacher* has at hand for each part of the cours
   each tied to a concept → one drill.
 - No scheduled checkpoints: progress is reviewed when the student wants a look, never as a test.
 
-## 8. If the student asks for a plan (optional)
+## 8. If the student asks for a plan
 
-Offer a rhythm, not a contract:
+**The plan is the fundamentals course — `96` in order.** A developing player needs the method
+(CCA, forks, the basic endgames, opening principles, strategy), not a dossier of their own
+mistakes. Every one of the 36 lessons stays in the course; the order is the teaching plan.
 
-- "Most people do 2–3 sessions a week; one session is 45–60 min; one 15+10 game and its
-  review; 10–15 puzzles on the days in between." — a suggestion, plainly optional.
-- Never present a week-by-week deadline table, never say "you're behind". A gap between
-  sessions is not a loss: the next chat opens with the review queue wherever it is.
-- If the student asks to slow down, shorten, or stop: that is the answer, not a problem to
-  solve.
+What the player's profile may change is **emphasis, never the spine**:
+
+- a phase the student is already strong in gets a lighter pass — every lesson still gets its
+  concept, teach-back and a retrieval later, but its practice set is short (2–3 hard
+  positions);
+- the lessons whose habit the profile flags get **more** reps: a bigger practice set, more
+  deck entries, its positions in more warm-ups;
+- the profile picks **one target metric** for the check after the block — not the lesson
+  order.
+
+**Practice is always themed.** The positions come from the lesson's own theme — official
+Lichess Practice, the themed puzzle API, the book's exercises. A position from the student's
+own games may be added as the *last one or two reps of that same themed set*; it is never the
+lesson itself and never a mixed set of their blunders. A lesson built from a student's own
+blunders teaches "I once got this wrong", not a pattern — the pattern comes from the theme
+repeated. Every position goes into the deck, so the theme comes back at 1/3/7/21 days.
+
+Rhythm, only if the student asks for one: 2–3 sessions a week, 45–60 min; one 15+10 game and
+its review; 10–15 puzzles of the current theme on the days in between. Say plainly it is
+optional; never present a week-by-week deadline table, never say "you're behind". A gap
+between sessions is not a loss — the next chat opens with `deck.py due` wherever it is. If
+the student asks to slow down, shorten or stop, that is the answer, not a problem to solve.
 
 ## 9. Pace and exceptions
 
@@ -189,7 +235,8 @@ Offer a rhythm, not a contract:
 
 ## 11. Where it is tracked
 
-`97-progress.md`: lesson status, review queue, Euwe strand, progress notes, benchmarks.
+`97-progress.md`: lesson status, lesson record, Euwe error-class tally, Euwe strand, progress
+notes, benchmarks. The review queue itself is `references/deck.json` (`deck.py stats`).
 
 ## 12. How a session runs (the short version)
 

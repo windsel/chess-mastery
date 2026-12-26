@@ -16,6 +16,9 @@ the ideas, the engine decides if they still hold.
 - **One lesson per chat** — concept first, worked examples, then 6–8 positions of the same
   theme (2–4 moves deep), and a debrief. Progress is tracked in the skill. The lesson plan
   is built from your profile, so a 900 player and a 1600 player don't get the same lessons.
+- **Practice + studies** — every lesson comes with an official Lichess Practice link where
+  one exists, or 6–8 positions built from your games, themed Lichess puzzles or vetted
+  public studies; interactive gamebook studies can be built on the spot.
 - **Live classroom** — you play on a real Lichess board (bot API), Hermes replies and
   comments on your moves, or gives you interactive Lichess study lessons (gamebook mode).
 - **Book knowledge** — digests of 13 books (Rozman, Capablanca, Alekhine ×3, Nezhmetdinov

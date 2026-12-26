@@ -1,0 +1,99 @@
+# 92 — Glossary (terms used across the references)
+
+Quick definitions of the terms the books and the reference files use, with the file where
+each is taught. Load this when a chess word needs unpacking for the student.
+
+## Tactics
+
+- **CCA** — Checks → Captures → Attacks, in that order, for both sides, on every move
+  (Rozman ch.14, ref 01). The single highest-value habit at 1100.
+- **Fork** — one piece attacks two targets; knight forks are the commonest. (ref 01)
+- **Pin** — absolute: the pinned piece shields the king, it cannot move at all; relative: it
+  may move at the cost of material. (ref 01)
+- **Skewer** — the more valuable piece is in front and must move, exposing the one behind.
+- **Discovered attack/check** — moving one piece unveils a second piece's attack.
+- **Zwischenzug** — an in-between forcing move before the expected recapture.
+- **Deflection / attraction** — forcing a defender off the square it guards, or onto it.
+- **Removing the defender** — capture/attack the sole guard of a key square (Rozman ch.14).
+- **Overloaded (overworked) defender** — one piece guarding two things at once.
+- **Battery** — two pieces on one line aiming at the same point (Q+B, R+R).
+- **Sacrifice** — giving material for something more valuable: initiative, king exposure,
+  a forced mate (Tal ch.9 "destroying fortress walls", ref 08).
+- **Assault ratio** (Tal) — count attackers vs defenders of the king's position before
+  attacking: you want a favourable ratio *plus* fewer defenders able to come (ref 08 ch.3).
+- **Invasion trajectory** (Tal) — the path a piece takes to the attack (ref 08 ch.4).
+- **Outpost** — a square an enemy pawn cannot attack, where a piece (especially a knight)
+  sits permanently; protect it with a pawn (ref 01, 02 §31).
+- **Hole** — a square no pawn can ever defend again (Capablanca §31/§33, ref 02).
+- **Luft** — an escape square for the king (…h6/h3, …g6) after castling.
+- **Solo act** (Rozman) — a mate produced by one piece with the king cut off (back rank,
+  smothered mate, diagonal battery).
+- **Smothered mate** — knight mates a king surrounded by its own pieces.
+- **Back-rank mate** — mate on the first/last rank; prevented by luft.
+- **Perpetual check** — endless checks = draw; the equaliser in queen endgames.
+- **Stalemate** — side to move has no legal move and is not in check → draw.
+
+## Positional / strategy
+
+- **Centre** — e4/e5/d4/d5; control of it "invariably ensures the initiative" (ref 02 §7).
+- **Development** — getting pieces to active squares; ~7–8 moves (Capablanca §6).
+- **Tempo** — one move's worth of time; losing a tempo = moving a piece twice for nothing.
+- **Initiative** — the obligation on the defender to react; "the move means the initiative"
+  (ref 02 §20).
+- **Space** — the number of squares your pawns and pieces control behind/into enemy lines
+  (Rozman ch.8: count it).
+- **Weakness** — a pawn or square that needs defending and is hard to defend (isolated,
+  backwards, doubled pawn, hole). **Two weaknesses** — the standard winning method: the
+  defender can't cover both (Alekhine, ref 04).
+- **Isolated pawn** — no friendly pawn on the adjacent files; good with pieces, weak once
+  blockaded; the attacker blockades on the square in front of it.
+- **Backward pawn** — behind the rest of its pawn neighbours, can't advance (Capablanca's
+  c-pawn), a target on an open file.
+- **Doubled pawns** — not automatically weak; they open a file and can control centre squares
+  (ref 03, 04).
+- **Passed pawn** — no enemy pawn can stop it; grows stronger as it advances and as pieces
+  come off (Capablanca §31).
+- **Pawn chain / pawn storm / break** — a diagonal chain of pawns; a storm is the pawn
+  advance on the side where you castled opposite; a break is a pawn move that challenges
+  the structure (Rozman ch.15).
+- **Blockade** — putting a piece in front of a pawn (usually a passed/isolated one) to freeze it.
+- **Prophylaxis** — preventing the opponent's plan before it starts.
+- **Counterplay** — your own threats to answer the opponent's attack (the antidote to his
+  1100 habit of defending passively).
+- **"A unit that holds two"** — Capablanca's cardinal principle: one pawn holding two enemy
+  pawns (ref 02 §9).
+- **Opposition** — kings on the same line/colour with an even number of squares between:
+  the player to move has it (ref 02 §13).
+- **Zugzwang** — being forced to move is bad.
+- **Restriction / "keep freedom while hampering"** — Capablanca's endgame plan rule
+  (ref 02 §29).
+- **Trajectory** — see invasion trajectory.
+
+## Endgames
+
+- **Ladder mate** — two heavy pieces driving the king to the edge, rung by rung (ref 01 ch.4).
+- **Square of the pawn** — the box the defending king must be inside, and move, to catch it.
+- **Philidor position** — rook on the 6th then back-rank checks: the drawing setup in
+  R+P v R (ref 01 ch.13).
+- **Lucena position** — the winning R+P v R setup (build a bridge).
+- **Outside passed pawn** — a passer away from the main pawns; decoys the defender.
+- **Wrong-coloured rook pawn** — bishop + rook pawn where the promotion square is the
+  opposite colour of the bishop = draw (ref 02 §14).
+- **Troitzky line** — limit for 2N v K+P wins (Capablanca's "under certain conditions",
+  ref 02 §15 — verify tablebase).
+- **Opposite-coloured bishops** — usually draw even a pawn down.
+- **Tablebase** — exact endgame database (7-man) for "is this actually won?" questions.
+- **Fifty-move rule** / **threefold repetition** — draw rules; "75 moves" forced draw.
+
+## Openings named in the books
+
+- **Ruy López** 1.e4 e5 2.Nf3 Nc6 3.Bb5 · **Italian** 3.Bc4 · **Giuoco Piano** 3...Bc5 ·
+  **Evans Gambit** 4.b4 · **Scotch** 3.d4 · **Vienna** 2.Nc3 · **King's Gambit** 2.f4.
+- **Sicilian** 1.e4 c5 · **Najdorf** 5...a6 · **Smith-Morra** 3.c3.
+- **French** 1...e6 · **Caro-Kann** 1...c6 · **Scandinavian** 1...d5 · **Alekhine's Defence** 1...Nf6.
+- **Queen's Gambit** 1.d4 d5 2.c4 (accepted 2...dxc4 / declined 2...e6) · **London** 2.Bf4 ·
+  **KID** 1...Nf6 2.c4 g6 · **Nimzo-Indian** 3...Bb4.
+- **Gambit** — a pawn (sometimes more) given for development/time; White gambits buy time,
+  Black gambits are usually traps (ref 01 ch.12).
+- **En passant** — capture of a pawn that has just moved two squares (legal move, rarely
+  a motif).

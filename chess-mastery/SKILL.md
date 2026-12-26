@@ -1,0 +1,190 @@
+---
+name: chess-mastery
+description: "Teach chess from books with Stockfish: profile, lessons."
+version: 0.2.0
+author: Hermes Agent
+license: MIT
+metadata:
+  hermes:
+    tags: [Chess, Coaching, Analysis, Stockfish, Books]
+---
+
+# Chess Mastery — books + Stockfish
+
+A chess teaching knowledge base distilled from a 13-book library (Rozman, Capablanca,
+Euwe, Tal, Alekhine, Nezhmetdinov, Fischer) with **Stockfish** checking the places where
+old theory is wrong. It:
+
+- answers chess questions from the books (opening, middlegame, endgame, classics)
+- imports your games (chess.com public API / Lichess), builds a personal player profile
+  from engine analysis of your whole archive
+- builds your lesson plan from those books, adapted to your level from the profile (a 36-lesson
+  starter template is included; it gets reshaped per player)
+- teaches live: interactive Lichess study lessons (gamebook) and real games against the
+  coach through the Lichess Bot API.
+
+## When to Use
+
+- "analyse my game", "why was my move bad", "what should I have played"
+- "lesson 3", "next lesson", "where am I in the course", "teach me"
+- "how do I improve at chess", "explain this tactic", "what's the plan in this position"
+- opening, middlegame or endgame questions; "what would Tal/… play here"
+- studying a classic attacker: Tal, Alekhine, Nezhmetdinov, Fischer, Capablanca
+- live board / Lichess study / challenge work → `95-live-classroom.md`
+
+## Setup (once)
+
+- **Stockfish** — install Stockfish (17–19) e.g. at `~/.local/bin/stockfish`; set
+  `STOCKFISH=/path/to/stockfish` (scripts fall back to `stockfish` on PATH).
+- **python-chess 2.x** — `pip install chess` with the python you will run scripts with.
+- **Working folder** `~/.hermes/chess/` (override with `CHESS_HOME`):
+  `data/games-YYYY-MM.json`, `analysis/` (pipeline output), `lessons/` (PGN builders),
+  `lichess_token.txt` (chmod 600, optional — for live play and studies).
+- **Optional — Lichess bot account + token** (scopes `bot:play` + `study:write`) for live
+  play and interactive lessons; see `references/95-live-classroom.md`.
+- Reference files are loaded on demand — `skill_view(name="chess-mastery", file_path="references/<file>.md")`.
+
+## First run — build the player profile
+
+1. **Import games** — chess.com public API (no login, needs a browser-like User-Agent):
+   `GET https://api.chess.com/pub/player/<username>/games/archives` → list of monthly
+   archive URLs → download each month into `~/.hermes/chess/data/games-YYYY-MM.json`.
+   (Lichess: `https://lichess.org/api/games/user/<username>` — convert to the same layout.)
+2. **Profile pipeline** — `references/94-rapid-analysis-pipeline.md` with `scripts/profile/`:
+   `screen.py` (all rapid games, depth 12) → `select.py` (≈100 most instructive games) →
+   `deep.py` (depth 20–22) → `aggregate.py` / `stats2.py` / `moments.py`.
+3. **Write the profile** in `references/93-player-profile.md` (a template): accuracy by
+   phase, openings actually played, conversion, blunder profile, time usage, ranked
+   weaknesses, map to lessons.
+4. **Build the player's curriculum** — `references/96-curriculum.md` is a starter template
+   (36 lessons, 5 phases, written for roughly 800–1300). Use the profile to reshape it for
+   this player: keep, drop, reorder or add lessons (a 1500+ player needs harder material and
+   other books; a 900 player needs longer in phases 1–2). Record the final sequence in
+   `references/97-progress.md` (copy the template).
+
+## Lesson chats
+
+One chat = ONE lesson: open `97-progress.md` → first lesson not marked `done` → load its
+card in `96-curriculum.md` and the book reference it cites → teach:
+**concept (3–5 min) → 2–3 worked examples → 6–8 positions of that single theme, 2–4 moves
+deep, easiest first → debrief logged in `97-progress.md`.**
+Never mix themes; never a one-move quiz with no concept; never a numbered "fix list".
+
+## How to Run
+
+```bash
+# single game review (accuracy + ranked mistakes with the engine's better move)
+python3 <skill_dir>/scripts/analyze_game.py --games ~/.hermes/chess/data/games-YYYY-MM.json --last --depth 14
+
+# whole-archive profiling (see 94) — CHESS_USER = chess.com username
+export CHESS_USER=<username> CHESS_HOME=~/.hermes/chess STOCKFISH=~/.local/bin/stockfish
+python3 <skill_dir>/scripts/profile/screen.py --depth 12 --workers 9 --threads 2
+python3 <skill_dir>/scripts/profile/select.py
+python3 <skill_dir>/scripts/profile/deep.py --depth 22 --workers 16 --threads 1 --hash 128
+python3 <skill_dir>/scripts/profile/aggregate.py
+
+# live classroom (Lichess bot API) — token: $LICHESS_TOKEN or ~/.hermes/chess/lichess_token.txt
+python3 <skill_dir>/scripts/lichess_bridge.py events --auto-accept --only <student>
+python3 <skill_dir>/scripts/lichess_bridge.py stream <gameId> --after 0
+
+# studies (gamebook interactive lessons) — token with study:write
+python3 <skill_dir>/scripts/study_tools.py create "Chess Class 1 — the fork"
+python3 <skill_dir>/scripts/study_tools.py import <studyId> lesson.pgn --mode gamebook
+```
+
+## Quick Reference — reference files (load only what the question needs)
+
+### Teaching core
+- `references/01-rozman-how-to-win.md` — Rozman, *How to Win at Chess* (2023): golden moves, mates from 3 pieces up, CCA ladder, trade table, move checklist. → how to play, basic plans, first lessons.
+- `references/02-capablanca-fundamentals.md` — Capablanca, *Chess Fundamentals* (1921): §1–33, opposition rule, "a unit that holds two", B-vs-N gradient, decision rules, drill order. → endgames, classical principles.
+- `references/11-euwe-master-vs-amateur.md` — Euwe & Meiden: 25 master-vs-amateur games, 16 error signatures, punishment rules, conversion. → "why do amateurs lose".
+- `references/90-teaching-playbook.md` — lesson format, behaviour rules, how to read the profile, what NOT to do.
+- `references/93-player-profile.md` — the player profile template to fill from the pipeline (run the pipeline, then fill every `<...>`).
+- `references/94-rapid-analysis-pipeline.md` — the batch profiling pipeline (screen → select → deep → aggregate), engine parallelism settings, selection rules, python-chess / mate-score pitfalls.
+- `references/95-live-classroom.md` — live teaching infra: Lichess bot account + `lichess_bridge.py` (stream · move · chat · challenges, 20 s challenge-expiry trap, auto-accept watcher), the watcher→analysis→reply loop, Lichess **study gamebook** interactive lessons via API (`study:write`, `study_tools.py`), study quirks, mining positions from games.
+- `references/96-curriculum.md` — a 36-lesson curriculum **template** from Rozman + Capablanca (5 phases: tactics, endgames, opening principles, middlegame strategy, putting it together), written for ~800–1300 players and to be reshaped per profile; each lesson: source chapter, the one idea, pitfalls, practice brief, mastery test.
+- `references/97-progress.md` — the course tracker template (status of all 36 lessons + session log).
+- `references/92-glossary.md` — chess terms used across the references. → explaining a word.
+- `references/91-engine-checks.md` — Stockfish opening-verdict table, `(verify: engine)` convention, recipe to test any claim. → checking old theory.
+
+### Attacking play
+- `references/08-tal-attack.md` — Tal & Damsky, *Attack with Mikhail Tal*: 9 "symptoms" (king in centre, breakthrough, assault ratio, trajectories, lines, outposts, defenders, royal court, fortress walls) + 36 exercises. → how to attack.
+- `references/05-alekhine-master-of-attack.md` — Raetsky & Chetverik exercise book: 153 puzzles, "Beating Alekhine", endgame chapter. → puzzle drills.
+- `references/06-nezhmetdinov-super-nezh.md` — Pishkin, *Super Nezh*: bio, calculation method, motif catalogue, 26 model games.
+- `references/10-nezhmetdinov-best-games.md` — Nezhmetdinov's own annotated best games (adds his self-criticism, other games; complement 06).
+
+### Alekhine
+- `references/03-alekhine-107-battles.md` — *107 Great Chess Battles*: his method in the notes, sacrifice taxonomy, 20 model games, motif index.
+- `references/04-alekhine-best-games.md` — Batsford *Best Games* with **Nunn's engine-era corrections** — the list of where Alekhine's own analysis was wrong.
+- `references/07-alekhine-my-best-games-1908-1937.md` — the full two-volume original: endgame appendix, technical endings, self-criticism, preparation stories.
+
+### Tal, Fischer, and the Soviets
+- `references/09-tal-life-and-games.md` — Tal's autobiography + his own annotated games (the man, method, matches).
+- `references/12-fischer-profile.md` — Brady, *Profile of a Prodigy*: Fischer's method (dossiers, preparation, "practice, study, talent"), 22 model games.
+- `references/13-russians-vs-fischer.md` — the Soviet campaign vs Fischer: preparation machine, 30 model games, 1972 post-mortem.
+
+## Procedure
+
+1. **Answer from the reference, not from memory.** Load the matching file(s); answer in
+   plain language for a club player, name the motif/line, cite the source ("Capablanca's
+   rule", "Tal ch.3 assault ratio").
+2. **Old book claim → engine first.** Anything marked `(verify: engine)` is a hypothesis:
+   run Stockfish (depth noted) before repeating it as fact; quote −/+ with the depth.
+3. **Game review.** `scripts/analyze_game.py --last --depth 14` → pick the 2–3 costliest
+   moments → tie each to a concept → one drill to finish.
+4. **Lesson chats.** One chat = ONE lesson from `96-curriculum.md`. Open `97-progress.md` to
+   find the first not-`done` lesson, load that lesson's source book reference, then teach:
+   concept (3–5 min) → 2–3 worked examples → 6–8 practice positions of that single theme
+   (2–4 moves deep) → debrief logged back in `97-progress.md`.
+5. **Profile rebuild / whole-archive analysis.** Follow `94-rapid-analysis-pipeline.md`:
+   screen all games at low depth → pick the most instructive slice by rule (not most
+   recent) → deep pass at **depth 20–22** with many 1-thread engines → aggregate → write /
+   refresh `93-player-profile.md` and the priority map in `97-progress.md`. Never quote a
+   selected-sample rate as the player's base rate.
+6. **Adding a book.** Text PDFs: PyMuPDF `page.get_text()`. Scans: render at 200 dpi
+   greyscale → `tesseract - - -l eng --psm 3` with **`OMP_THREAD_LIMIT=1`** per worker
+   (without it Tesseract spawns per-core threads and thrashes). One .txt per book with
+   `===== PAGE n =====` markers in `~/.hermes/chess/texts/`; one subagent per book via
+   `delegate_task`; **at most 2 children at a time** (provider rate limits). The 13 books in
+   this skill are already distilled into `references/01`–`13`.
+7. **Live play / interactive lessons.** Load `95-live-classroom.md`: Lichess bot API
+   (stream · move · chat · FEN challenges, auto-accept watcher) → one position at a time →
+   a background watcher wakes the agent when the move arrives → Stockfish eval → teacher
+   note in chat → reply move → next watcher. For drills prefer a Lichess study in
+   **gamebook** mode (interactive lessons: instant right/wrong feedback, no clocks).
+
+## Pitfalls
+
+- **PDF text layers drop diagrams and game scores** (Capablanca Ch.7 image-only; many
+  scores OCR-garbled) — put a game on a board / PGN before quoting moves to the student.
+- **Pre-engine books are wrong in places** — Nunn's notes correct Alekhine; Tal/Nezh `!`
+  are hypotheses until Stockfish confirms.
+- **OCR text is noisy** — don't quote a move sequence without checking.
+- Old books use **descriptive notation** (P-K4); modern books use algebraic.
+- `(verify: engine)` marks are deliberate, not decoration — check them.
+- Use the python that has python-chess (a venv, or `/usr/bin/python3` on some systems).
+- **Deep-analysis params: depth 20–22, 16 workers × 1 thread, Hash 128** — 4-thread
+  engines halve throughput at the same depth, and depth 25 flags mistakes a ~1100 player
+  cannot act on.
+- **Never answer "how do I improve" with a numbered fix list** — turn each diagnosis into
+  a position played live with feedback (`95-live-classroom.md`).
+- **Never use a puzzle-rating gap as a diagnosis** — puzzle ratings normally sit well above
+  rapid ratings; the gap says nothing about board discipline.
+- **Check for an existing play API before building a board UI** — chess.com has no play
+  API; the Lichess Board/Bot API does (`95-live-classroom.md`).
+- **A bot→human challenge expires after ~20 s unseen** — have the student challenge the
+  bot and auto-accept it in the event watcher.
+- **Lesson format is fixed**: concept first, one theme per lesson, multi-move practice.
+  Five unrelated one-move "find the best move" puzzles is an exam, not a lesson.
+
+## Verification
+
+```bash
+printf 'position startpos\ngo depth 12\nquit\n' | ${STOCKFISH:-stockfish} | grep bestmove
+python3 <skill_dir>/scripts/analyze_game.py --games <file.json> --last --depth 10 | head -5
+# reference index ↔ files must reconcile (empty diff prints INDEX_OK)
+diff <(grep -o 'references/[0-9a-z-]*\.md' <skill_dir>/SKILL.md | sort -u) \
+     <(ls <skill_dir>/references | sed 's|^|references/|' | sort) && echo INDEX_OK
+```
+Both engine commands return output; `skill_view(name="chess-mastery")` lists every
+`references/` file above.

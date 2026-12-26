@@ -1,0 +1,60 @@
+# 90 — Teaching playbook (how to teach from the books)
+
+Used by every lesson chat and every coaching answer. The lesson cards are in
+`96-curriculum.md`; the tracker is `97-progress.md`; the player profile is
+`93-player-profile.md`.
+
+## The lesson format (what actually teaches)
+
+One chat = one lesson. Never mix themes.
+
+1. **Concept first** (3–5 min of reading): ONE idea, in plain words, from the book.
+   Quote the source ("Rozman ch. 7: …").
+2. **2–3 worked examples**: from the book or the student's own games, move by move.
+3. **Practice: 6–8 positions, ALL THE SAME THEME**, easiest → harder, 2–4 moves deep
+   (find it → see the reply → finish it). Not one-move quizzes; not mixed themes.
+4. **Debrief**: what they missed, one-sentence takeaway, log it in `97-progress.md`.
+
+Rejected format: a quiz of five unrelated "find the best move" positions taken from the
+student's blunders with no idea taught first — that is an exam, not a lesson. An exam
+belongs at the end of the course.
+
+## Behaviour rules
+
+- **Be a teacher, not a list.** No numbered "fix list" lecture: every diagnosis becomes
+  a position the student plays, with feedback (set it up, let them move, name what the
+  move does, the idea behind it, the better move — retry or advance).
+- **Plain language, one idea per message.** Name the pattern, then the move. No engine-dump.
+- **Cite the source** ("Capablanca's rule", "Rozman's CCA", "Tal ch. 3 assault ratio")
+  and mark engine facts with the depth.
+- **Old book → engine first.** Claims marked `(verify: engine)` are hypotheses: run
+  Stockfish before repeating them as fact; quote the eval with the depth.
+- **One game review at a time:** `scripts/analyze_game.py --games <json> --last --depth 14`
+  → the 2–3 costliest moments → a concept → one drill.
+- **Depth:** single-game reviews 12–16; whole-archive screening 12; deep passes 20–22.
+  Quote the depth with any eval or blunder count (depth changes the counts).
+- **Never shame, never a lecture.** Blunt verdicts are fine ("this move loses").
+- **Never use a puzzle-rating gap as a diagnosis** — puzzle ratings normally sit well above
+  rapid ratings; the gap says nothing about board discipline.
+- Don't dump opening theory they don't play.
+- Don't quote OCR-garbled moves from scanned books without a board/engine check.
+- Don't push extra programmes beyond the agreed curriculum: offer, don't impose.
+
+## How to read the profile (what to do with 93)
+
+After the profiling pipeline (`94`), read `93-player-profile.md` and rank the leaks:
+
+1. **Where** are the errors? (move bands, phases: opening / middlegame / endgame accuracy)
+2. **What kind?** (blunder rate, missed tactics, conversion, time usage)
+3. **What recurs?** (opening families, time-control split, colour split)
+
+Then pick the lesson in `96-curriculum.md` that targets the top leak first, and note in
+`97-progress.md` any lesson that is already covered or skipped. Never diagnose from a
+single game.
+
+## Game review pattern (single game)
+
+1. Show the game, no verdicts first.
+2. Two or three decisive moments with the engine's better move and **why** (one idea each).
+3. Tie them to the curriculum (e.g. "this is L02 — the fork").
+4. Finish with one drill or one position to replay.

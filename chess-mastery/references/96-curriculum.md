@@ -49,7 +49,7 @@ exam comes at the end.
 
 ## Course map (36 lessons, 5 phases)
 
-| # | Lesson | Source |
+| # | Lesson | Sources (Rozman · Capablanca · Euwe) |
 |---|---|---|
 | **Phase 1 — Tactics & patterns** | | |
 | 1 | CCA: checks, captures, attacks — the scan before every move | Rozman ch. 14, ch. 7; Euwe §19–20, G1, G19 |
